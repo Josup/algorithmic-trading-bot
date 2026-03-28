@@ -1,0 +1,27 @@
+# Trading Bot Configuration
+# DO NOT share this file or commit it to git
+
+coinbase:
+  api_key: "4ecfb384-f943-41a1-a32a-c52ebf0d48ff"
+  api_secret: "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEINc6oYL4RiGOKVrahnl8GaFtfFBn+CEJI+1bhEVcM0RFoAoGCCqGSM49\nAwEHoUQDQgAEZ+1Btrnh5/hcdlBCgb3l5vMV0BVTdkh/QjPqI56yO4fOvcEf8qwo\n6Crm4o0twvPMC52lawavpYIQ8N8aF4Zw+Q==\n-----END EC PRIVATE KEY-----\n"
+
+trading:
+  paper_mode: true          # Set to false for live trading (BE CAREFUL)
+  pair: "BTC-USD"
+  starting_capital: 150.0   # USD
+  max_position_pct: 0.25    # Never use more than 25% of capital on one trade
+  stop_loss_pct: 0.03       # 3% stop loss
+  take_profit_pct: 0.06     # 6% take profit (2:1 risk/reward)
+
+strategy:
+  name: "momentum_rsi"
+  rsi_period: 14
+  rsi_oversold: 35          # Buy signal threshold
+  rsi_overbought: 65        # Sell signal threshold
+  ma_fast: 9                # Fast moving average
+  ma_slow: 21               # Slow moving average
+  candle_interval: "ONE_HOUR"  # 1h candles
+
+logging:
+  level: "INFO"
+  file: "bot.log"

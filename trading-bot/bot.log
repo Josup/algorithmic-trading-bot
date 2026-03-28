@@ -1,0 +1,31 @@
+2026-03-28 03:04:11,081 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:04:11,081 [INFO] Running backtest on last 500 hours of BTC-USD data...
+2026-03-28 03:09:30,891 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:09:30,891 [INFO] Running backtest on last 500 hours of BTC-USD data...
+2026-03-28 03:16:03,074 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:16:03,076 [INFO] Running backtest on last 500 hours of BTC-USD data...
+2026-03-28 03:22:07,736 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:22:07,736 [INFO] Running backtest on last 500 hours of BTC-USD data...
+2026-03-28 03:22:07,939 [ERROR] API error 401: Unauthorized
+
+2026-03-28 03:22:14,609 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:22:14,610 [INFO] Running backtest on last 500 hours of BTC-USD data...
+2026-03-28 03:22:29,003 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:22:29,003 [INFO] Running backtest on last 500 hours of BTC-USD data...
+2026-03-28 03:22:59,174 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:22:59,174 [INFO] Running backtest on last 500 hours of BTC-USD data...
+2026-03-28 03:23:00,220 [INFO] [PAPER BUY] 0.000517 BTC @ $72,144.35 | Stop: $69,980.02 | TP: $76,473.01 | Fee: $0.23
+2026-03-28 03:23:00,276 [INFO] ❌ [PAPER SELL] @ $69,950.00 | P&L: $-1.58 (-4.2%) | Stop loss hit ($69,950.00 <= $69,980.02)
+2026-03-28 03:23:00,279 [INFO] [PAPER BUY] 0.000532 BTC @ $69,291.60 | Stop: $67,212.85 | TP: $73,449.10 | Fee: $0.22
+2026-03-28 03:23:00,347 [INFO] ❌ [PAPER SELL] @ $69,717.49 | P&L: $-0.22 (-0.6%) | MA crossover (bearish)
+2026-03-28 03:23:00,436 [INFO] [PAPER BUY] 0.000534 BTC @ $68,934.97 | Stop: $66,866.92 | TP: $73,071.07 | Fee: $0.22
+2026-03-28 03:23:00,536 [INFO] ✅ [PAPER SELL] @ $70,719.26 | P&L: $+0.50 (+1.4%) | RSI overbought (65.1)
+2026-03-28 03:23:00,737 [INFO] [PAPER BUY] 0.000532 BTC @ $69,481.99 | Stop: $67,397.53 | TP: $73,650.91 | Fee: $0.22
+2026-03-28 03:23:00,802 [INFO] ❌ [PAPER SELL] @ $66,462.67 | P&L: $-2.04 (-5.5%) | Stop loss hit ($66,462.67 <= $67,397.53)
+2026-03-28 03:23:00,805 [INFO] [PAPER BUY] 0.000547 BTC @ $66,671.97 | Stop: $64,671.81 | TP: $70,672.29 | Fee: $0.22
+2026-03-28 03:23:00,863 [INFO] ❌ [PAPER SELL] @ $66,407.05 | P&L: $-0.58 (-1.6%) | Backtest end
+2026-03-28 03:28:30,203 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:28:30,203 [INFO] Running backtest on last 500 hours of BTC-USD data...
+2026-03-28 03:28:30,840 [INFO] Loaded portfolio state: cash=$146.09
+2026-03-28 03:28:35,469 [INFO] 🤖 Trading Bot starting | Mode: PAPER | Pair: BTC-USD
+2026-03-28 03:28:35,470 [INFO] Running backtest on last 500 hours of BTC-USD data...

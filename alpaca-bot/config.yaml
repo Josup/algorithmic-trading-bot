@@ -1,0 +1,31 @@
+# Alpaca Trading Bot Configuration
+# DO NOT share this file or commit to git
+
+alpaca:
+  api_key: "YOUR_ALPACA_KEY_HERE"
+  api_secret: "YOUR_ALPACA_SECRET_HERE"
+  paper: true   # true = paper trading, false = live (BE CAREFUL)
+
+trading:
+  symbols:
+    - "SPY"    # S&P 500 ETF — most liquid, trends well
+    - "QQQ"    # Nasdaq 100 ETF
+    - "AAPL"   # Apple
+  starting_capital: 150.0
+  max_position_pct: 0.30    # max 30% capital per trade
+  stop_loss_pct: 0.02       # 2% stop loss (stocks less volatile than crypto)
+  take_profit_pct: 0.06     # 6% take profit (3:1 risk/reward)
+
+strategy:
+  name: "rsi_reversal"
+  rsi_period: 14
+  rsi_oversold: 35
+  rsi_overbought: 65
+  ma_fast: 9
+  ma_slow: 21
+  ma_trend: 50
+  timeframe: "1Hour"        # candle size
+
+logging:
+  level: "INFO"
+  file: "bot.log"

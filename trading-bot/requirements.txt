@@ -1,0 +1,7 @@
+alpaca-trade-api
+alpaca-py
+pandas
+numpy
+ta
+python-dotenv
+schedule
