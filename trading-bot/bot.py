@@ -1,6 +1,15 @@
 """
 Main trading bot — connects to Alpaca, runs the mean-reversion strategy.
 Runs on a schedule during market hours (and 24/7 for monitoring).
+
+Enhancements:
+- SPY market regime filter: BULL = longs only, BEAR = shorts only, MIXED = longs at reduced size
+- Earnings avoidance: skip entry within 2 days of earnings
+- News sentiment filter: skip buys on strongly negative news
+- Short selling in BEAR regime: fade overbought bounces
+- ATR volatility scoring: prefer stocks with 2-3% daily range
+- Volume confirmation: require above-average volume on entry
+- Time-based exit: close positions stuck > MAX_HOLD_DAYS
 """
 
 import time
@@ -8,8 +17,8 @@ import logging
 from datetime import datetime, timedelta
 import pandas as pd
 from alpaca.trading.client import TradingClient
-from alpaca.trading.requests import MarketOrderRequest, GetAssetsRequest
-from alpaca.trading.enums import OrderSide, TimeInForce, AssetClass
+from alpaca.trading.requests import MarketOrderRequest
+from alpaca.trading.enums import OrderSide, TimeInForce
 from alpaca.data.historical import StockHistoricalDataClient
 from alpaca.data.requests import StockBarsRequest
 from alpaca.data.timeframe import TimeFrame
@@ -19,8 +28,14 @@ from config import (
     API_KEY, SECRET_KEY, BASE_URL,
     WATCHLIST, MAX_POSITION_VALUE, MAX_POSITIONS, LOOKBACK_DAYS
 )
-from strategy import compute_indicators, should_buy, should_sell, score_opportunity, get_atr_pct
+from strategy import (
+    compute_indicators, should_buy, should_sell,
+    should_short, should_cover,
+    score_opportunity, get_atr_pct
+)
 from news import get_news_sentiment
+from market_regime import get_market_regime
+from earnings import is_safe_from_earnings
 
 # Logging setup
 logging.basicConfig(
@@ -37,9 +52,11 @@ log = logging.getLogger(__name__)
 trade_client = TradingClient(API_KEY, SECRET_KEY, paper=True)
 data_client = StockHistoricalDataClient(API_KEY, SECRET_KEY)
 
+MAX_HOLD_DAYS = 5  # Time-based exit: close positions stuck longer than this
+
 
 def get_bars(symbol: str, days: int = LOOKBACK_DAYS) -> pd.DataFrame:
-    """Fetch historical daily bars for a symbol."""
+    """Fetch historical hourly bars for a symbol."""
     end = datetime.now()
     start = end - timedelta(days=days)
 
@@ -55,11 +72,7 @@ def get_bars(symbol: str, days: int = LOOKBACK_DAYS) -> pd.DataFrame:
     if isinstance(df.index, pd.MultiIndex):
         df = df.xs(symbol, level=0)
 
-    df = df.rename(columns={
-        "open": "open", "high": "high", "low": "low",
-        "close": "close", "volume": "volume"
-    })
-    return df
+    return df.reset_index()
 
 
 def get_account():
@@ -73,22 +86,20 @@ def get_positions() -> dict:
 
 
 def get_buying_power() -> float:
-    account = get_account()
-    return float(account.cash)
+    return float(get_account().cash)
 
 
-def place_buy(symbol: str, price: float):
-    """Place a market buy order sized to MAX_POSITION_VALUE."""
+def place_buy(symbol: str, price: float, size_factor: float = 1.0):
+    """Place a market buy order. size_factor scales position size (0.5 = half size)."""
     buying_power = get_buying_power()
-    amount = min(MAX_POSITION_VALUE, buying_power * 0.95)
+    amount = min(MAX_POSITION_VALUE * size_factor, buying_power * 0.95)
 
     if amount < 1:
         log.warning(f"Not enough buying power for {symbol}: ${buying_power:.2f}")
         return
 
-    qty = round(amount / price, 4)  # fractional shares
+    qty = round(amount / price, 4)
     if qty <= 0:
-        log.warning(f"Could not compute qty for {symbol} @ ${price:.2f}")
         return
 
     order = MarketOrderRequest(
@@ -98,26 +109,67 @@ def place_buy(symbol: str, price: float):
         time_in_force=TimeInForce.DAY,
     )
     result = trade_client.submit_order(order)
-    log.info(f"BUY {qty} shares of {symbol} @ ~${price:.2f} | Order: {result.id}")
+    log.info(f"📈 BUY {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
     return result
 
 
 def place_sell(symbol: str, qty: float, reason: str):
-    """Place a market sell order."""
+    """Close a long position."""
     order = MarketOrderRequest(
         symbol=symbol,
-        qty=int(qty),
+        qty=abs(float(qty)),
         side=OrderSide.SELL,
         time_in_force=TimeInForce.DAY,
     )
     result = trade_client.submit_order(order)
-    log.info(f"SELL {int(qty)} shares of {symbol} | Reason: {reason} | Order: {result.id}")
+    log.info(f"📉 SELL {qty} {symbol} | {reason} | Order: {result.id}")
     return result
 
 
+def place_short(symbol: str, price: float, size_factor: float = 0.75):
+    """Place a short sell order (sell to open)."""
+    buying_power = get_buying_power()
+    amount = min(MAX_POSITION_VALUE * size_factor, buying_power * 0.95)
+
+    if amount < 1:
+        log.warning(f"Not enough buying power to short {symbol}: ${buying_power:.2f}")
+        return
+
+    qty = round(amount / price, 4)
+    if qty <= 0:
+        return
+
+    order = MarketOrderRequest(
+        symbol=symbol,
+        qty=qty,
+        side=OrderSide.SELL,  # Sell to open short
+        time_in_force=TimeInForce.DAY,
+    )
+    result = trade_client.submit_order(order)
+    log.info(f"🔻 SHORT {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
+    return result
+
+
+def place_cover(symbol: str, qty: float, reason: str):
+    """Cover (close) a short position (buy to close)."""
+    order = MarketOrderRequest(
+        symbol=symbol,
+        qty=abs(float(qty)),
+        side=OrderSide.BUY,  # Buy to close short
+        time_in_force=TimeInForce.DAY,
+    )
+    result = trade_client.submit_order(order)
+    log.info(f"🔺 COVER {qty} {symbol} | {reason} | Order: {result.id}")
+    return result
+
+
+def is_short_position(pos) -> bool:
+    """Check if a position is short (negative qty)."""
+    return float(pos.qty) < 0
+
+
 def is_market_open() -> bool:
-    clock = trade_client.get_clock()
-    return clock.is_open
+    return trade_client.get_clock().is_open
 
 
 def run_strategy():
@@ -128,76 +180,148 @@ def run_strategy():
         log.info("Market closed. Skipping scan.")
         return
 
+    # --- Market regime check (once per scan) ---
+    regime = get_market_regime(API_KEY, SECRET_KEY)
+
     positions = get_positions()
     num_positions = len(positions)
 
-    # --- Check exits on existing positions ---
+    # --- Manage existing positions ---
     for symbol, pos in positions.items():
         try:
             df = get_bars(symbol)
             df = compute_indicators(df)
             entry_price = float(pos.avg_entry_price)
             qty = float(pos.qty)
+            is_short = is_short_position(pos)
 
-            sell, reason = should_sell(df, entry_price)
-            if sell:
-                place_sell(symbol, qty, reason)
-                num_positions -= 1
+            # Time-based exit: close if held too long
+            entry_time = pos.lastday_price  # fallback
+            try:
+                # Use position metadata if available
+                days_held = (datetime.now() - datetime.fromisoformat(str(pos.created_at).replace("Z", ""))).days
+                if days_held >= MAX_HOLD_DAYS:
+                    reason = f"TIME EXIT ({days_held}d held)"
+                    if is_short:
+                        place_cover(symbol, abs(qty), reason)
+                    else:
+                        place_sell(symbol, qty, reason)
+                    num_positions -= 1
+                    continue
+            except Exception:
+                pass  # created_at parse failed — skip time exit check
+
+            # Strategy exits
+            if is_short:
+                cover, reason = should_cover(df, entry_price)
+                if cover:
+                    place_cover(symbol, abs(qty), reason)
+                    num_positions -= 1
+            else:
+                sell, reason = should_sell(df, entry_price)
+                if sell:
+                    place_sell(symbol, qty, reason)
+                    num_positions -= 1
+
         except Exception as e:
-            log.error(f"Error checking exit for {symbol}: {e}")
+            log.error(f"Error managing {symbol}: {e}")
 
-    # --- Scan for entries ---
+    # --- Scan for new entries ---
     if num_positions >= MAX_POSITIONS:
         log.info(f"At max positions ({MAX_POSITIONS}). No new entries.")
         return
 
-    opportunities = []
+    long_opps = []   # (score, symbol, price, df, sentiment)
+    short_opps = []  # (score, symbol, price, df)
+
     for symbol in WATCHLIST:
         if symbol in positions:
             continue
         try:
             df = get_bars(symbol)
             df = compute_indicators(df)
+            price = df.iloc[-1]["close"]
+            atr_pct = get_atr_pct(df)
 
-            if should_buy(df):
-                score = score_opportunity(df)
-                price = df.iloc[-1]["close"]
-                atr_pct = get_atr_pct(df)
-
-                # News sentiment filter — skip if strongly negative news
-                sentiment = get_news_sentiment(symbol, API_KEY, SECRET_KEY)
-                if not sentiment["ok_to_buy"]:
-                    log.info(f"  SKIPPED {symbol} — bearish news (score={sentiment['score']:.2f}, {sentiment['articles']} articles)")
+            # --- Long opportunities ---
+            if regime["allow_longs"] and should_buy(df):
+                # Earnings filter
+                earn = is_safe_from_earnings(symbol)
+                if not earn["safe"]:
+                    log.info(f"  SKIPPED {symbol} (long) — {earn['reason']}")
                     continue
 
-                opportunities.append((score, symbol, price, df, sentiment))
+                # News sentiment filter
+                sentiment = get_news_sentiment(symbol, API_KEY, SECRET_KEY)
+                if not sentiment["ok_to_buy"]:
+                    log.info(f"  SKIPPED {symbol} (long) — bearish news ({sentiment['score']:.2f})")
+                    continue
+
+                score = score_opportunity(df)
+                long_opps.append((score, symbol, price, df, sentiment))
                 log.info(
-                    f"  Signal: {symbol} | Score: {score} | RSI: {df.iloc[-1]['rsi']:.1f} | "
-                    f"ATR%: {atr_pct:.2f}% | News: {sentiment['verdict']} | Price: ${price:.2f}"
+                    f"  LONG signal: {symbol} | Score: {score} | "
+                    f"RSI: {df.iloc[-1]['rsi']:.1f} | ATR%: {atr_pct:.2f}% | "
+                    f"News: {sentiment['verdict']} | Earnings: {earn['days_away']}d away"
                 )
+
+            # --- Short opportunities ---
+            elif regime["allow_shorts"] and should_short(df):
+                # Earnings filter (avoid shorts near earnings too — gap risk)
+                earn = is_safe_from_earnings(symbol)
+                if not earn["safe"]:
+                    log.info(f"  SKIPPED {symbol} (short) — {earn['reason']}")
+                    continue
+
+                score = score_opportunity(df)
+                short_opps.append((score, symbol, price, df))
+                log.info(
+                    f"  SHORT signal: {symbol} | Score: {score} | "
+                    f"RSI: {df.iloc[-1]['rsi']:.1f} | ATR%: {atr_pct:.2f}%"
+                )
+
         except Exception as e:
             log.error(f"Error scanning {symbol}: {e}")
 
-    # Sort by score, take best opportunities
-    opportunities.sort(reverse=True)
     slots = MAX_POSITIONS - num_positions
 
-    for score, symbol, price, df, sentiment in opportunities[:slots]:
-        log.info(f"Entering: {symbol} (score={score}, news={sentiment['verdict']})")
-        place_buy(symbol, price)
+    # Fill slots — longs first, then shorts
+    long_opps.sort(reverse=True)
+    short_opps.sort(reverse=True)
+
+    entries = 0
+    for score, symbol, price, df, sentiment in long_opps:
+        if entries >= slots:
+            break
+        log.info(f"Entering LONG: {symbol} (score={score}, news={sentiment['verdict']}, size={regime['size_factor']:.0%})")
+        place_buy(symbol, price, size_factor=regime["size_factor"])
+        entries += 1
+
+    for score, symbol, price, df in short_opps:
+        if entries >= slots:
+            break
+        log.info(f"Entering SHORT: {symbol} (score={score}, regime={regime['regime']})")
+        place_short(symbol, price, size_factor=regime["size_factor"])
+        entries += 1
 
 
 def run_status():
-    """Log account status."""
+    """Log account and position status."""
     account = get_account()
     positions = get_positions()
-    log.info(f"Account | Cash: ${float(account.cash):.2f} | "
-             f"Portfolio: ${float(account.portfolio_value):.2f} | "
-             f"P&L: ${float(account.equity) - float(account.last_equity):.2f} today")
+    regime = get_market_regime(API_KEY, SECRET_KEY)
+
+    log.info(
+        f"Account | Cash: ${float(account.cash):.2f} | "
+        f"Portfolio: ${float(account.portfolio_value):.2f} | "
+        f"P&L today: ${float(account.equity) - float(account.last_equity):.2f} | "
+        f"Regime: {regime['regime']} (SPY ${regime['spy_price']})"
+    )
     for symbol, pos in positions.items():
         pnl = float(pos.unrealized_pl)
         pnl_pct = float(pos.unrealized_plpc) * 100
-        log.info(f"  {symbol}: {pos.qty} shares | P&L: ${pnl:.2f} ({pnl_pct:.1f}%)")
+        direction = "SHORT" if is_short_position(pos) else "LONG"
+        log.info(f"  [{direction}] {symbol}: {pos.qty} shares | P&L: ${pnl:.2f} ({pnl_pct:.1f}%)")
 
 
 if __name__ == "__main__":

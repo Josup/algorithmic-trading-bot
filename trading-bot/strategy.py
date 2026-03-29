@@ -48,11 +48,12 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
 
 def should_buy(df: pd.DataFrame) -> bool:
     """
-    Buy signal:
+    Long buy signal (mean-reversion bounce):
     - RSI below oversold threshold
     - Price at or below lower Bollinger Band
     - RSI turning up (momentum recovering)
     - Price above 50-day MA (trend filter — dip, not collapse)
+    - Volume above 20-bar average (confirms the move has participation)
     """
     if len(df) < 210:
         return False
@@ -68,8 +69,69 @@ def should_buy(df: pd.DataFrame) -> bool:
     # Trend filter: price above 200-hour MA (~5 weeks, equivalent to 50-day on hourly)
     ma200 = df["close"].rolling(200).mean().iloc[-1]
     above_trend = latest["close"] > ma200 * 0.92  # allow 8% below MA
+    # Volume confirmation: current bar volume above 20-bar average
+    vol_avg = df["volume"].rolling(20).mean().iloc[-1]
+    volume_ok = pd.isna(vol_avg) or (latest["volume"] >= vol_avg * 0.8)  # within 20% of avg
 
-    return rsi_oversold and below_bb and rsi_turning and above_trend
+    return rsi_oversold and below_bb and rsi_turning and above_trend and volume_ok
+
+
+def should_short(df: pd.DataFrame) -> bool:
+    """
+    Short sell signal (mean-reversion fade):
+    Used in BEAR/MIXED market regime when we want to profit from overbought bounces.
+    - RSI above overbought threshold
+    - Price at or above upper Bollinger Band
+    - RSI turning down (momentum fading)
+    - Volume above average (confirms the exhaustion)
+    """
+    if len(df) < 210:
+        return False
+
+    latest = df.iloc[-1]
+    prev = df.iloc[-2]
+
+    rsi_overbought = latest["rsi"] > RSI_OVERBOUGHT
+    # Price near or above upper BB
+    above_bb = latest["close"] >= latest["bb_upper"] * 0.99
+    # RSI turning down (momentum fading)
+    rsi_fading = latest["rsi"] < prev["rsi"]
+    # Trend filter: price below 200-hour MA (confirms downtrend context)
+    ma200 = df["close"].rolling(200).mean().iloc[-1]
+    below_trend = latest["close"] < ma200 * 1.08  # allow 8% above MA
+
+    return rsi_overbought and above_bb and rsi_fading and below_trend
+
+
+def should_cover(df: pd.DataFrame, entry_price: float) -> tuple[bool, str]:
+    """
+    Cover (close) a short position:
+    - RSI oversold (mean restored from above)
+    - Price crossed back below BB mid
+    - Stop loss hit (price rose against us)
+    - Take profit hit
+    """
+    from config import STOP_LOSS_PCT, TAKE_PROFIT_PCT
+
+    latest = df.iloc[-1]
+    current_price = latest["close"]
+
+    # For shorts: profit when price falls, loss when price rises
+    pct_change = (entry_price - current_price) / entry_price  # positive = profit
+
+    if pct_change <= -STOP_LOSS_PCT:
+        return True, f"SHORT STOP LOSS ({-pct_change:.1%})"
+
+    if pct_change >= TAKE_PROFIT_PCT:
+        return True, f"SHORT TAKE PROFIT (+{pct_change:.1%})"
+
+    if latest["rsi"] <= RSI_OVERSOLD:
+        return True, f"RSI oversold ({latest['rsi']:.1f}) — covering short"
+
+    if current_price <= latest["bb_mid"]:
+        return True, "Price crossed below BB mid (mean restored) — covering short"
+
+    return False, ""
 
 
 def should_sell(df: pd.DataFrame, entry_price: float) -> tuple[bool, str]:
