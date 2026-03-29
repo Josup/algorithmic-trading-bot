@@ -6,6 +6,10 @@ Logic:
 - Stock drops significantly below its mean (oversold RSI + below lower Bollinger Band)
 - We buy expecting a bounce back toward the mean
 - Exit when price recovers (RSI overbought or take profit / stop loss hit)
+
+Enhancements:
+- ATR-based volatility scoring: prefer stocks with higher daily range (more bounce potential)
+- News sentiment filter: skip buys when recent news is strongly negative
 """
 
 import pandas as pd
@@ -15,7 +19,7 @@ from config import RSI_PERIOD, RSI_OVERSOLD, RSI_OVERBOUGHT, BB_PERIOD, BB_STD
 
 
 def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
-    """Add RSI and Bollinger Bands to a price DataFrame."""
+    """Add RSI, Bollinger Bands, and ATR to a price DataFrame."""
     df = df.copy()
 
     # RSI
@@ -31,6 +35,14 @@ def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
     df["bb_lower"] = bb.bollinger_lband()
     df["bb_mid"] = bb.bollinger_mavg()
 
+    # ATR (Average True Range) — measures volatility / daily range
+    atr = ta.volatility.AverageTrueRange(
+        high=df["high"], low=df["low"], close=df["close"], window=14
+    )
+    df["atr"] = atr.average_true_range()
+    # ATR as % of price — normalised so we can compare across stocks
+    df["atr_pct"] = df["atr"] / df["close"] * 100
+
     return df
 
 
@@ -42,7 +54,7 @@ def should_buy(df: pd.DataFrame) -> bool:
     - RSI turning up (momentum recovering)
     - Price above 50-day MA (trend filter — dip, not collapse)
     """
-    if len(df) < 55:
+    if len(df) < 210:
         return False
 
     latest = df.iloc[-1]
@@ -53,9 +65,9 @@ def should_buy(df: pd.DataFrame) -> bool:
     below_bb = latest["close"] <= latest["bb_lower"] * 1.01
     # RSI turning up (momentum starting to recover)
     rsi_turning = latest["rsi"] > prev["rsi"]
-    # Trend filter: price above 50-day MA (long-term uptrend)
-    ma50 = df["close"].rolling(50).mean().iloc[-1]
-    above_trend = latest["close"] > ma50 * 0.92  # allow 8% below MA
+    # Trend filter: price above 200-hour MA (~5 weeks, equivalent to 50-day on hourly)
+    ma200 = df["close"].rolling(200).mean().iloc[-1]
+    above_trend = latest["close"] > ma200 * 0.92  # allow 8% below MA
 
     return rsi_oversold and below_bb and rsi_turning and above_trend
 
@@ -95,6 +107,12 @@ def score_opportunity(df: pd.DataFrame) -> float:
     Score a potential buy from 0-100.
     Higher = stronger mean-reversion setup.
     Used to rank watchlist when we can only take limited positions.
+
+    Components:
+    - BB score (0-40): how far below the lower Bollinger Band
+    - RSI score (0-40): how oversold
+    - ATR/volatility score (0-20): prefer stocks with more bounce potential
+                                   (higher ATR % = bigger expected move)
     """
     if len(df) < BB_PERIOD + 5:
         return 0
@@ -105,15 +123,32 @@ def score_opportunity(df: pd.DataFrame) -> float:
     price = latest["close"]
     bb_lower = latest["bb_lower"]
     bb_mid = latest["bb_mid"]
+    atr_pct = latest.get("atr_pct", np.nan)
 
     if pd.isna(rsi) or pd.isna(bb_lower):
         return 0
 
-    # How far below BB lower (as % of BB width)
+    # How far below BB lower (as % of BB width) — up to 40 pts
     bb_width = bb_mid - bb_lower
-    bb_score = max(0, (bb_lower - price) / bb_width * 50) if bb_width > 0 else 0
+    bb_score = max(0, min(40, (bb_lower - price) / bb_width * 40)) if bb_width > 0 else 0
 
-    # How oversold RSI is (30 = 0 pts, 10 = 50 pts)
-    rsi_score = max(0, (RSI_OVERSOLD - rsi) / RSI_OVERSOLD * 50)
+    # How oversold RSI is (RSI_OVERSOLD = 0 pts, 10 = 40 pts) — up to 40 pts
+    rsi_score = max(0, min(40, (RSI_OVERSOLD - rsi) / RSI_OVERSOLD * 40))
 
-    return round(bb_score + rsi_score, 2)
+    # ATR volatility bonus — prefer stocks with ATR% between 1% and 4%
+    # Below 1%: too quiet, small bounces. Above 4%: too wild, risky.
+    # Sweet spot ~2-3%: up to 20 pts
+    if not pd.isna(atr_pct) and atr_pct > 0:
+        # Peak score at 2.5% ATR, taper off above 4%
+        atr_score = max(0, min(20, 20 - abs(atr_pct - 2.5) * 6))
+    else:
+        atr_score = 0
+
+    return round(bb_score + rsi_score + atr_score, 2)
+
+
+def get_atr_pct(df: pd.DataFrame) -> float:
+    """Return the latest ATR as a % of price. Used for position sizing hints."""
+    if "atr_pct" not in df.columns or df["atr_pct"].isna().all():
+        return 0.0
+    return float(df["atr_pct"].iloc[-1])

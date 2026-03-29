@@ -19,7 +19,8 @@ from config import (
     API_KEY, SECRET_KEY, BASE_URL,
     WATCHLIST, MAX_POSITION_VALUE, MAX_POSITIONS, LOOKBACK_DAYS
 )
-from strategy import compute_indicators, should_buy, should_sell, score_opportunity
+from strategy import compute_indicators, should_buy, should_sell, score_opportunity, get_atr_pct
+from news import get_news_sentiment
 
 # Logging setup
 logging.basicConfig(
@@ -44,7 +45,7 @@ def get_bars(symbol: str, days: int = LOOKBACK_DAYS) -> pd.DataFrame:
 
     request = StockBarsRequest(
         symbol_or_symbols=symbol,
-        timeframe=TimeFrame.Day,
+        timeframe=TimeFrame.Hour,
         start=start,
         end=end,
     )
@@ -161,8 +162,19 @@ def run_strategy():
             if should_buy(df):
                 score = score_opportunity(df)
                 price = df.iloc[-1]["close"]
-                opportunities.append((score, symbol, price, df))
-                log.info(f"  Signal: {symbol} | Score: {score} | RSI: {df.iloc[-1]['rsi']:.1f} | Price: ${price:.2f}")
+                atr_pct = get_atr_pct(df)
+
+                # News sentiment filter — skip if strongly negative news
+                sentiment = get_news_sentiment(symbol, API_KEY, SECRET_KEY)
+                if not sentiment["ok_to_buy"]:
+                    log.info(f"  SKIPPED {symbol} — bearish news (score={sentiment['score']:.2f}, {sentiment['articles']} articles)")
+                    continue
+
+                opportunities.append((score, symbol, price, df, sentiment))
+                log.info(
+                    f"  Signal: {symbol} | Score: {score} | RSI: {df.iloc[-1]['rsi']:.1f} | "
+                    f"ATR%: {atr_pct:.2f}% | News: {sentiment['verdict']} | Price: ${price:.2f}"
+                )
         except Exception as e:
             log.error(f"Error scanning {symbol}: {e}")
 
@@ -170,8 +182,8 @@ def run_strategy():
     opportunities.sort(reverse=True)
     slots = MAX_POSITIONS - num_positions
 
-    for score, symbol, price, df in opportunities[:slots]:
-        log.info(f"Entering: {symbol} (score={score})")
+    for score, symbol, price, df, sentiment in opportunities[:slots]:
+        log.info(f"Entering: {symbol} (score={score}, news={sentiment['verdict']})")
         place_buy(symbol, price)
 
 

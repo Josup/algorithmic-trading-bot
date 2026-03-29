@@ -2,7 +2,11 @@
 Backtester — simulates the mean-reversion strategy on historical data.
 Run this before going live to validate performance.
 
-Usage: python backtest.py
+Usage: python3 backtest.py
+
+Includes:
+- ATR-based volatility scoring (active)
+- News sentiment filter (skipped in backtest — historical news not available)
 """
 
 import pandas as pd
@@ -21,16 +25,16 @@ from strategy import compute_indicators, should_buy, should_sell, score_opportun
 
 data_client = StockHistoricalDataClient(API_KEY, SECRET_KEY)
 
-BACKTEST_DAYS = 365  # 1 year of history
+BACKTEST_DAYS = 90  # 90 days on hourly bars = ~585 bars per stock
 STARTING_CAPITAL = 200.0
 
 
 def fetch_history(symbol: str) -> pd.DataFrame:
     end = datetime.now()
-    start = end - timedelta(days=BACKTEST_DAYS + 90)  # extra for indicator warmup
+    start = end - timedelta(days=BACKTEST_DAYS + 30)  # extra for indicator warmup
     request = StockBarsRequest(
         symbol_or_symbols=symbol,
-        timeframe=TimeFrame.Day,
+        timeframe=TimeFrame.Hour,
         start=start,
         end=end,
     )
