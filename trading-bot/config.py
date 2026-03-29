@@ -22,6 +22,26 @@ WATCHLIST = [
     "WMT", "HD", "LOW", "TGT", "COST", "NKE", "MCD", "SBUX", "DIS", "F",
 ]
 
+# Sector mapping for diversification enforcement
+# Max 1 position per sector at a time to avoid correlated bets
+SECTOR_MAP = {
+    "XLE": "energy",  "XOM": "energy",  "CVX": "energy",  "COP": "energy",
+    "SLB": "energy",  "MPC": "energy",  "PSX": "energy",  "VLO": "energy",
+    "HAL": "energy",  "OXY": "energy",
+    "AAPL": "tech",   "MSFT": "tech",   "GOOGL": "tech",  "META": "tech",
+    "AMZN": "tech",   "NVDA": "tech",   "AMD": "tech",    "INTC": "tech",
+    "QCOM": "tech",   "TXN": "tech",
+    "JPM": "financials", "BAC": "financials", "GS": "financials", "MS": "financials",
+    "WFC": "financials", "C": "financials",   "AXP": "financials", "BLK": "financials",
+    "SCHW": "financials","USB": "financials",
+    "JNJ": "healthcare", "UNH": "healthcare", "PFE": "healthcare", "ABBV": "healthcare",
+    "MRK": "healthcare", "CVS": "healthcare", "MDT": "healthcare", "BMY": "healthcare",
+    "AMGN": "healthcare","GILD": "healthcare",
+    "WMT": "consumer",  "HD": "consumer",   "LOW": "consumer",  "TGT": "consumer",
+    "COST": "consumer", "NKE": "consumer",  "MCD": "consumer",  "SBUX": "consumer",
+    "DIS": "consumer",  "F": "consumer",
+}
+
 # Mean-reversion entry signals
 RSI_OVERSOLD = 35          # Tighter on hourly to keep win rate high
 RSI_OVERBOUGHT = 60        # Sell when RSI rises above this
@@ -32,7 +52,7 @@ RSI_PERIOD = 14
 # Position sizing
 MAX_POSITION_VALUE = 50    # Max $ per position (fits $100-200 account)
 MAX_POSITIONS = 5          # Hold max 5 stocks at once
-STOP_LOSS_PCT = 0.05       # 5% stop loss
+STOP_LOSS_PCT = 0.04       # 4% stop loss (tighter — prevents gap blowouts)
 TAKE_PROFIT_PCT = 0.08     # 8% take profit
 
 # Timeframe

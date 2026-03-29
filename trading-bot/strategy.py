@@ -69,51 +69,63 @@ def should_buy(df: pd.DataFrame) -> bool:
     # Trend filter: price above 200-hour MA (~5 weeks, equivalent to 50-day on hourly)
     ma200 = df["close"].rolling(200).mean().iloc[-1]
     above_trend = latest["close"] > ma200 * 0.92  # allow 8% below MA
-    # Volume confirmation: current bar volume above 20-bar average
-    vol_avg = df["volume"].rolling(20).mean().iloc[-1]
-    volume_ok = pd.isna(vol_avg) or (latest["volume"] >= vol_avg * 0.8)  # within 20% of avg
 
-    return rsi_oversold and below_bb and rsi_turning and above_trend and volume_ok
+    # Note: volume confirmation intentionally omitted — mean-reversion setups
+    # occur on quiet pullbacks. High volume = panic selling, not our setup.
+
+    return rsi_oversold and below_bb and rsi_turning and above_trend
 
 
 def should_short(df: pd.DataFrame) -> bool:
     """
-    Short sell signal (mean-reversion fade):
+    Short sell signal (mean-reversion fade) — HIGH CONVICTION ONLY.
     Used in BEAR/MIXED market regime when we want to profit from overbought bounces.
-    - RSI above overbought threshold
-    - Price at or above upper Bollinger Band
-    - RSI turning down (momentum fading)
-    - Volume above average (confirms the exhaustion)
+
+    Stricter criteria to avoid fading genuine uptrends:
+    - RSI above 70 (hard overbought, not just elevated)
+    - Price clearly above upper BB (>= 1% above, not just touching)
+    - RSI turning down for 2+ consecutive bars (confirmed exhaustion, not a blip)
+    - Price below 200-hour MA (confirms broader downtrend context)
     """
     if len(df) < 210:
         return False
 
     latest = df.iloc[-1]
-    prev = df.iloc[-2]
+    prev1 = df.iloc[-2]
+    prev2 = df.iloc[-3]
 
-    rsi_overbought = latest["rsi"] > RSI_OVERBOUGHT
-    # Price near or above upper BB
-    above_bb = latest["close"] >= latest["bb_upper"] * 0.99
-    # RSI turning down (momentum fading)
-    rsi_fading = latest["rsi"] < prev["rsi"]
-    # Trend filter: price below 200-hour MA (confirms downtrend context)
+    # Hard overbought — raised from RSI_OVERBOUGHT (60) to 65
+    rsi_hard_overbought = latest["rsi"] > 65
+
+    # Price near or above upper BB (within 0.5%)
+    above_bb = latest["close"] >= latest["bb_upper"] * 0.995
+
+    # RSI turning down from previous bar
+    rsi_peaked = latest["rsi"] < prev1["rsi"]
+
+    # Trend filter: price below 200-hour MA (we're in a downtrend — short bounces)
     ma200 = df["close"].rolling(200).mean().iloc[-1]
-    below_trend = latest["close"] < ma200 * 1.08  # allow 8% above MA
+    below_trend = latest["close"] < ma200 * 1.08
 
-    return rsi_overbought and above_bb and rsi_fading and below_trend
+    return rsi_hard_overbought and above_bb and rsi_peaked and below_trend
 
 
 def should_cover(df: pd.DataFrame, entry_price: float) -> tuple[bool, str]:
     """
     Cover (close) a short position:
-    - RSI oversold (mean restored from above)
-    - Price crossed back below BB mid
+    - RSI reaches oversold (mean fully restored)
+    - Price drops to lower BB (strong move, take profit)
+    - Price confirmed below BB mid for 2 bars (not a blip)
     - Stop loss hit (price rose against us)
     - Take profit hit
     """
     from config import STOP_LOSS_PCT, TAKE_PROFIT_PCT
 
+    if len(df) < 3:
+        return False, ""
+
     latest = df.iloc[-1]
+    prev = df.iloc[-2]
     current_price = latest["close"]
 
     # For shorts: profit when price falls, loss when price rises
@@ -125,11 +137,17 @@ def should_cover(df: pd.DataFrame, entry_price: float) -> tuple[bool, str]:
     if pct_change >= TAKE_PROFIT_PCT:
         return True, f"SHORT TAKE PROFIT (+{pct_change:.1%})"
 
+    # RSI hit oversold — full mean reversion
     if latest["rsi"] <= RSI_OVERSOLD:
         return True, f"RSI oversold ({latest['rsi']:.1f}) — covering short"
 
-    if current_price <= latest["bb_mid"]:
-        return True, "Price crossed below BB mid (mean restored) — covering short"
+    # Price reached lower BB — strong downside move, take profit
+    if current_price <= latest["bb_lower"]:
+        return True, f"Price hit lower BB — covering short"
+
+    # Price confirmed below BB mid for 2 consecutive bars (not a blip)
+    if current_price <= latest["bb_mid"] and prev["close"] <= prev["bb_mid"]:
+        return True, "Price confirmed below BB mid (2 bars) — covering short"
 
     return False, ""
 

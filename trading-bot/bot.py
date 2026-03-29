@@ -26,7 +26,7 @@ import schedule
 
 from config import (
     API_KEY, SECRET_KEY, BASE_URL,
-    WATCHLIST, MAX_POSITION_VALUE, MAX_POSITIONS, LOOKBACK_DAYS
+    WATCHLIST, SECTOR_MAP, MAX_POSITION_VALUE, MAX_POSITIONS, LOOKBACK_DAYS
 )
 from strategy import (
     compute_indicators, should_buy, should_sell,
@@ -234,6 +234,9 @@ def run_strategy():
     long_opps = []   # (score, symbol, price, df, sentiment)
     short_opps = []  # (score, symbol, price, df)
 
+    # Track sectors already held to enforce diversification
+    held_sectors = set(SECTOR_MAP.get(sym, sym) for sym in positions)
+
     for symbol in WATCHLIST:
         if symbol in positions:
             continue
@@ -245,6 +248,12 @@ def run_strategy():
 
             # --- Long opportunities ---
             if regime["allow_longs"] and should_buy(df):
+                # Sector diversification — skip if we already hold same sector
+                sector = SECTOR_MAP.get(symbol, symbol)
+                if sector in held_sectors:
+                    log.info(f"  SKIPPED {symbol} (long) — already hold {sector} sector")
+                    continue
+
                 # Earnings filter
                 earn = is_safe_from_earnings(symbol)
                 if not earn["safe"]:
@@ -258,7 +267,7 @@ def run_strategy():
                     continue
 
                 score = score_opportunity(df)
-                long_opps.append((score, symbol, price, df, sentiment))
+                long_opps.append((score, symbol, price, df, sentiment, sector))
                 log.info(
                     f"  LONG signal: {symbol} | Score: {score} | "
                     f"RSI: {df.iloc[-1]['rsi']:.1f} | ATR%: {atr_pct:.2f}% | "
@@ -267,6 +276,12 @@ def run_strategy():
 
             # --- Short opportunities ---
             elif regime["allow_shorts"] and should_short(df):
+                # Sector diversification
+                sector = SECTOR_MAP.get(symbol, symbol)
+                if sector in held_sectors:
+                    log.info(f"  SKIPPED {symbol} (short) — already hold {sector} sector")
+                    continue
+
                 # Earnings filter (avoid shorts near earnings too — gap risk)
                 earn = is_safe_from_earnings(symbol)
                 if not earn["safe"]:
@@ -274,7 +289,7 @@ def run_strategy():
                     continue
 
                 score = score_opportunity(df)
-                short_opps.append((score, symbol, price, df))
+                short_opps.append((score, symbol, price, df, sector))
                 log.info(
                     f"  SHORT signal: {symbol} | Score: {score} | "
                     f"RSI: {df.iloc[-1]['rsi']:.1f} | ATR%: {atr_pct:.2f}%"
@@ -285,23 +300,31 @@ def run_strategy():
 
     slots = MAX_POSITIONS - num_positions
 
-    # Fill slots — longs first, then shorts
+    # Fill slots — longs first, then shorts, enforcing sector uniqueness
     long_opps.sort(reverse=True)
     short_opps.sort(reverse=True)
 
     entries = 0
-    for score, symbol, price, df, sentiment in long_opps:
+    taken_sectors = set(held_sectors)
+
+    for score, symbol, price, df, sentiment, sector in long_opps:
         if entries >= slots:
             break
+        if sector in taken_sectors:
+            continue
         log.info(f"Entering LONG: {symbol} (score={score}, news={sentiment['verdict']}, size={regime['size_factor']:.0%})")
         place_buy(symbol, price, size_factor=regime["size_factor"])
+        taken_sectors.add(sector)
         entries += 1
 
-    for score, symbol, price, df in short_opps:
+    for score, symbol, price, df, sector in short_opps:
         if entries >= slots:
             break
+        if sector in taken_sectors:
+            continue
         log.info(f"Entering SHORT: {symbol} (score={score}, regime={regime['regime']})")
         place_short(symbol, price, size_factor=regime["size_factor"])
+        taken_sectors.add(sector)
         entries += 1
 
 

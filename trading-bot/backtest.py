@@ -22,7 +22,7 @@ from alpaca.data.requests import StockBarsRequest
 from alpaca.data.timeframe import TimeFrame
 
 from config import (
-    API_KEY, SECRET_KEY, WATCHLIST,
+    API_KEY, SECRET_KEY, WATCHLIST, SECTOR_MAP,
     MAX_POSITION_VALUE, MAX_POSITIONS,
     STOP_LOSS_PCT, TAKE_PROFIT_PCT
 )
@@ -198,6 +198,10 @@ def run_backtest():
         if len(positions) >= MAX_POSITIONS:
             continue
 
+        # Sector count — enforce max 2 per sector to prevent clustering
+        from collections import Counter
+        held_sector_counts = Counter(SECTOR_MAP.get(sym, sym) for sym in positions)
+
         opportunities = []
         for symbol, df in data.items():
             if symbol in positions:
@@ -206,21 +210,31 @@ def run_backtest():
             if len(df_to_date) < 30:
                 continue
 
+            sector = SECTOR_MAP.get(symbol, symbol)
+            if held_sector_counts.get(sector, 0) >= 2:
+                continue  # already holding 2 in this sector
+
             price = df_to_date.iloc[-1]["close"]
             score = score_opportunity(df_to_date)
 
             if regime["allow_longs"] and should_buy(df_to_date):
                 amount = min(MAX_POSITION_VALUE * regime["size_factor"], cash * 0.95)
-                opportunities.append((score, symbol, price, "long", amount))
+                opportunities.append((score, symbol, price, "long", amount, sector))
 
             elif regime["allow_shorts"] and should_short(df_to_date):
                 amount = min(MAX_POSITION_VALUE * regime["size_factor"], cash * 0.95)
-                opportunities.append((score, symbol, price, "short", amount))
+                opportunities.append((score, symbol, price, "short", amount, sector))
 
         opportunities.sort(reverse=True)
         slots = MAX_POSITIONS - len(positions)
 
-        for score, symbol, price, side, amount in opportunities[:slots]:
+        from collections import Counter
+        taken_sector_counts = Counter(held_sector_counts)
+        for score, symbol, price, side, amount, sector in opportunities:
+            if len(positions) >= MAX_POSITIONS or slots <= 0:
+                break
+            if taken_sector_counts.get(sector, 0) >= 2:
+                continue
             qty = round(amount / price, 4)
             if qty <= 0 or cash < 1:
                 continue
@@ -234,6 +248,8 @@ def run_backtest():
                 "side": side,
                 "regime": regime["regime"],
             }
+            taken_sector_counts[sector] = taken_sector_counts.get(sector, 0) + 1
+            slots -= 1
 
     # --- Close remaining positions at last price ---
     for symbol, entry in positions.items():

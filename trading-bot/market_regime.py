@@ -73,17 +73,17 @@ def get_market_regime(api_key: str, secret_key: str) -> dict:
             regime = "BULL"
             allow_longs = True
             allow_shorts = False
-            size_factor = 1.0
+            size_factor = 1.0     # full size
         elif not above_fast and not above_slow:
             regime = "BEAR"
-            allow_longs = False   # pause new longs in downtrend
-            allow_shorts = True
-            size_factor = 0.75    # slightly smaller on shorts (more risk)
+            allow_longs = True    # still trade longs but smaller
+            allow_shorts = False  # shorts disabled until separately validated
+            size_factor = 0.5     # half size — more caution in downtrend
         else:
             regime = "MIXED"
             allow_longs = True
             allow_shorts = False
-            size_factor = 0.6     # half size — uncertain conditions
+            size_factor = 0.7     # slightly reduced — uncertain conditions
 
         result = {
             "regime": regime,
