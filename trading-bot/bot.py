@@ -12,6 +12,7 @@ Enhancements:
 - Time-based exit: close positions stuck > MAX_HOLD_DAYS
 """
 
+import os
 import time
 import logging
 from datetime import datetime, timedelta
@@ -28,6 +29,26 @@ from config import (
     API_KEY, SECRET_KEY, BASE_URL,
     WATCHLIST, SECTOR_MAP, MAX_POSITION_VALUE, MAX_POSITIONS, LOOKBACK_DAYS
 )
+
+# Telegram notifications
+import requests as _requests
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN") if __name__ != "__main__" else None
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID") if __name__ != "__main__" else None
+
+def _notify(msg: str):
+    """Send a Telegram message. Silent fail if not configured."""
+    token = os.getenv("TELEGRAM_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
+    if not token or not chat_id:
+        return
+    try:
+        _requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": msg, "parse_mode": "Markdown"},
+            timeout=5,
+        )
+    except Exception:
+        pass
 from strategy import (
     compute_indicators, should_buy, should_sell,
     should_short, should_cover,
@@ -110,6 +131,7 @@ def place_buy(symbol: str, price: float, size_factor: float = 1.0):
     )
     result = trade_client.submit_order(order)
     log.info(f"📈 BUY {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
+    _notify(f"📈 *BUY* `{symbol}`\nQty: {qty} @ ~${price:.2f}\nSize: ${qty*price:.2f}")
     return result
 
 
@@ -123,6 +145,7 @@ def place_sell(symbol: str, qty: float, reason: str):
     )
     result = trade_client.submit_order(order)
     log.info(f"📉 SELL {qty} {symbol} | {reason} | Order: {result.id}")
+    _notify(f"📉 *SELL* `{symbol}`\nReason: {reason}")
     return result
 
 
@@ -142,11 +165,12 @@ def place_short(symbol: str, price: float, size_factor: float = 0.75):
     order = MarketOrderRequest(
         symbol=symbol,
         qty=qty,
-        side=OrderSide.SELL,  # Sell to open short
+        side=OrderSide.SELL,
         time_in_force=TimeInForce.DAY,
     )
     result = trade_client.submit_order(order)
     log.info(f"🔻 SHORT {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
+    _notify(f"🔻 *SHORT* `{symbol}`\nQty: {qty} @ ~${price:.2f}")
     return result
 
 
@@ -155,11 +179,12 @@ def place_cover(symbol: str, qty: float, reason: str):
     order = MarketOrderRequest(
         symbol=symbol,
         qty=abs(float(qty)),
-        side=OrderSide.BUY,  # Buy to close short
+        side=OrderSide.BUY,
         time_in_force=TimeInForce.DAY,
     )
     result = trade_client.submit_order(order)
     log.info(f"🔺 COVER {qty} {symbol} | {reason} | Order: {result.id}")
+    _notify(f"🔺 *COVER* `{symbol}`\nReason: {reason}")
     return result
 
 
@@ -329,22 +354,38 @@ def run_strategy():
 
 
 def run_status():
-    """Log account and position status."""
+    """Log account and position status. Send daily summary to Telegram."""
     account = get_account()
     positions = get_positions()
     regime = get_market_regime(API_KEY, SECRET_KEY)
 
+    pnl_today = float(account.equity) - float(account.last_equity)
+    portfolio = float(account.portfolio_value)
+
     log.info(
         f"Account | Cash: ${float(account.cash):.2f} | "
-        f"Portfolio: ${float(account.portfolio_value):.2f} | "
-        f"P&L today: ${float(account.equity) - float(account.last_equity):.2f} | "
+        f"Portfolio: ${portfolio:.2f} | "
+        f"P&L today: ${pnl_today:.2f} | "
         f"Regime: {regime['regime']} (SPY ${regime['spy_price']})"
     )
+
+    lines = [f"📊 *Daily Status*",
+             f"Portfolio: ${portfolio:,.2f}",
+             f"P&L today: ${pnl_today:+.2f}",
+             f"Regime: {regime['regime']} (SPY ${regime['spy_price']})"]
+
     for symbol, pos in positions.items():
         pnl = float(pos.unrealized_pl)
         pnl_pct = float(pos.unrealized_plpc) * 100
         direction = "SHORT" if is_short_position(pos) else "LONG"
+        emoji = "🟢" if pnl >= 0 else "🔴"
         log.info(f"  [{direction}] {symbol}: {pos.qty} shares | P&L: ${pnl:.2f} ({pnl_pct:.1f}%)")
+        lines.append(f"{emoji} [{direction}] `{symbol}`: ${pnl:+.2f} ({pnl_pct:+.1f}%)")
+
+    if not positions:
+        lines.append("No open positions")
+
+    _notify("\n".join(lines))
 
 
 if __name__ == "__main__":
