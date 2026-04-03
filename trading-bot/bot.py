@@ -149,7 +149,7 @@ def place_sell(symbol: str, qty: float, reason: str):
     return result
 
 
-def place_short(symbol: str, price: float, size_factor: float = 0.75):
+def place_short(symbol: str, price: float, size_factor: float = 1.0):
     """Place a short sell order (sell to open)."""
     buying_power = get_buying_power()
     amount = min(MAX_POSITION_VALUE * size_factor, buying_power * 0.95)
@@ -385,7 +385,17 @@ def run_status():
     if not positions:
         lines.append("No open positions")
 
-    _notify("\n".join(lines))
+    # Only send Telegram status during market hours (9:30 AM - 4:00 PM ET, weekdays)
+    import subprocess
+    tz_result = subprocess.run(["date", "+%u %H %M"], capture_output=True, text=True)
+    dow, hour, minute = [int(x) for x in tz_result.stdout.strip().split()]
+    is_market_hours = (
+        dow <= 5 and
+        (hour > 9 or (hour == 9 and minute >= 30)) and
+        hour < 16
+    )
+    if is_market_hours:
+        _notify("\n".join(lines))
 
 
 if __name__ == "__main__":
