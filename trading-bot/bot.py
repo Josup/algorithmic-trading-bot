@@ -386,9 +386,10 @@ def run_status():
         lines.append("No open positions")
 
     # Only send Telegram status during market hours (9:30 AM - 4:00 PM ET, weekdays)
-    import subprocess
-    tz_result = subprocess.run(["date", "+%u %H %M"], capture_output=True, text=True)
-    dow, hour, minute = [int(x) for x in tz_result.stdout.strip().split()]
+    from zoneinfo import ZoneInfo
+    now_et = datetime.now(ZoneInfo("America/New_York"))
+    dow = now_et.isoweekday()  # 1=Mon, 7=Sun
+    hour, minute = now_et.hour, now_et.minute
     is_market_hours = (
         dow <= 5 and
         (hour > 9 or (hour == 9 and minute >= 30)) and
