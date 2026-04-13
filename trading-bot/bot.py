@@ -36,15 +36,15 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN") if __name__ != "__main__" else None
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID") if __name__ != "__main__" else None
 
 def _notify(msg: str):
-    """Send a Telegram message. Silent fail if not configured."""
-    token = os.getenv("TELEGRAM_TOKEN")
-    chat_id = os.getenv("TELEGRAM_CHAT_ID")
-    if not token or not chat_id:
-        return
+    """Send a Telegram message (plain text). Silent fail on any error."""
     try:
+        token = os.getenv("TELEGRAM_TOKEN")
+        chat_id = os.getenv("TELEGRAM_CHAT_ID")
+        if not token or not chat_id:
+            return
         _requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": msg, "parse_mode": "Markdown"},
+            json={"chat_id": chat_id, "text": msg},
             timeout=5,
         )
     except Exception:
@@ -131,7 +131,7 @@ def place_buy(symbol: str, price: float, size_factor: float = 1.0):
     )
     result = trade_client.submit_order(order)
     log.info(f"📈 BUY {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
-    _notify(f"📈 *BUY* `{symbol}`\nQty: {qty} @ ~${price:.2f}\nSize: ${qty*price:.2f}")
+    _notify(f"BUY {symbol} | {qty} @ ~${price:.2f} | Size: ${qty*price:.2f}")
     return result
 
 
@@ -145,7 +145,7 @@ def place_sell(symbol: str, qty: float, reason: str):
     )
     result = trade_client.submit_order(order)
     log.info(f"📉 SELL {qty} {symbol} | {reason} | Order: {result.id}")
-    _notify(f"📉 *SELL* `{symbol}`\nReason: {reason}")
+    _notify(f"SELL {symbol} | {reason}")
     return result
 
 
@@ -170,7 +170,7 @@ def place_short(symbol: str, price: float, size_factor: float = 1.0):
     )
     result = trade_client.submit_order(order)
     log.info(f"🔻 SHORT {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
-    _notify(f"🔻 *SHORT* `{symbol}`\nQty: {qty} @ ~${price:.2f}")
+    _notify(f"SHORT {symbol} | {qty} @ ~${price:.2f}")
     return result
 
 
@@ -184,7 +184,7 @@ def place_cover(symbol: str, qty: float, reason: str):
     )
     result = trade_client.submit_order(order)
     log.info(f"🔺 COVER {qty} {symbol} | {reason} | Order: {result.id}")
-    _notify(f"🔺 *COVER* `{symbol}`\nReason: {reason}")
+    _notify(f"COVER {symbol} | {reason}")
     return result
 
 
@@ -210,6 +210,24 @@ def run_strategy():
 
     positions = get_positions()
     num_positions = len(positions)
+
+    # --- Gap protection: exit immediately if price gapped >4% from entry ---
+    for symbol, pos in list(positions.items()):
+        try:
+            entry_price = float(pos.avg_entry_price)
+            current_price = float(pos.current_price)
+            gap_pct = abs(current_price - entry_price) / entry_price
+            if gap_pct > 0.04:
+                reason = f"GAP PROTECTION ({gap_pct:.1%} from entry)"
+                log.warning(f"Gap exit {symbol}: {gap_pct:.1%} detected")
+                if is_short_position(pos):
+                    place_cover(symbol, abs(float(pos.qty)), reason)
+                else:
+                    place_sell(symbol, float(pos.qty), reason)
+                positions.pop(symbol)
+                num_positions -= 1
+        except Exception as e:
+            log.error(f"Gap check error {symbol}: {e}")
 
     # --- Manage existing positions ---
     for symbol, pos in positions.items():
@@ -354,49 +372,52 @@ def run_strategy():
 
 
 def run_status():
-    """Log account and position status. Send daily summary to Telegram."""
-    account = get_account()
-    positions = get_positions()
-    regime = get_market_regime(API_KEY, SECRET_KEY)
+    """Log account and position status. Send end-of-day summary to Telegram at market close only."""
+    try:
+        account = get_account()
+        positions = get_positions()
+        regime = get_market_regime(API_KEY, SECRET_KEY)
 
-    pnl_today = float(account.equity) - float(account.last_equity)
-    portfolio = float(account.portfolio_value)
+        pnl_today = float(account.equity) - float(account.last_equity)
+        portfolio = float(account.portfolio_value)
 
-    log.info(
-        f"Account | Cash: ${float(account.cash):.2f} | "
-        f"Portfolio: ${portfolio:.2f} | "
-        f"P&L today: ${pnl_today:.2f} | "
-        f"Regime: {regime['regime']} (SPY ${regime['spy_price']})"
-    )
+        log.info(
+            f"Account | Cash: ${float(account.cash):.2f} | "
+            f"Portfolio: ${portfolio:.2f} | "
+            f"P&L today: ${pnl_today:.2f} | "
+            f"Regime: {regime['regime']} (SPY ${regime['spy_price']})"
+        )
 
-    lines = [f"📊 *Daily Status*",
-             f"Portfolio: ${portfolio:,.2f}",
-             f"P&L today: ${pnl_today:+.2f}",
-             f"Regime: {regime['regime']} (SPY ${regime['spy_price']})"]
+        lines = ["Daily Status",
+                 f"Portfolio: ${portfolio:,.2f}",
+                 f"P&L today: ${pnl_today:+.2f}",
+                 f"Regime: {regime['regime']} (SPY ${regime['spy_price']})"]
 
-    for symbol, pos in positions.items():
-        pnl = float(pos.unrealized_pl)
-        pnl_pct = float(pos.unrealized_plpc) * 100
-        direction = "SHORT" if is_short_position(pos) else "LONG"
-        emoji = "🟢" if pnl >= 0 else "🔴"
-        log.info(f"  [{direction}] {symbol}: {pos.qty} shares | P&L: ${pnl:.2f} ({pnl_pct:.1f}%)")
-        lines.append(f"{emoji} [{direction}] `{symbol}`: ${pnl:+.2f} ({pnl_pct:+.1f}%)")
+        for symbol, pos in positions.items():
+            pnl = float(pos.unrealized_pl)
+            pnl_pct = float(pos.unrealized_plpc) * 100
+            direction = "SHORT" if is_short_position(pos) else "LONG"
+            sign = "+" if pnl >= 0 else ""
+            log.info(f"  [{direction}] {symbol}: {pos.qty} shares | P&L: ${pnl:.2f} ({pnl_pct:.1f}%)")
+            lines.append(f"[{direction}] {symbol}: ${sign}{pnl:.2f} ({sign}{pnl_pct:.1f}%)")
 
-    if not positions:
-        lines.append("No open positions")
+        if not positions:
+            lines.append("No open positions")
 
-    # Only send Telegram status during market hours (9:30 AM - 4:00 PM ET, weekdays)
-    from zoneinfo import ZoneInfo
-    now_et = datetime.now(ZoneInfo("America/New_York"))
-    dow = now_et.isoweekday()  # 1=Mon, 7=Sun
-    hour, minute = now_et.hour, now_et.minute
-    is_market_hours = (
-        dow <= 5 and
-        (hour > 9 or (hour == 9 and minute >= 30)) and
-        hour < 16
-    )
-    if is_market_hours:
-        _notify("\n".join(lines))
+        # Only notify Telegram once per day at market close (3:45-4:15 PM ET)
+        from zoneinfo import ZoneInfo
+        now_et = datetime.now(ZoneInfo("America/New_York"))
+        dow = now_et.isoweekday()  # 1=Mon, 7=Sun
+        hour, minute = now_et.hour, now_et.minute
+        is_close_window = (
+            dow <= 5 and
+            ((hour == 15 and minute >= 45) or (hour == 16 and minute <= 15))
+        )
+        if is_close_window:
+            _notify("\n".join(lines))
+
+    except Exception as e:
+        log.error(f"run_status error: {e}")
 
 
 if __name__ == "__main__":
