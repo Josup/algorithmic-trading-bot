@@ -50,8 +50,8 @@ BB_STD = 2.0               # Bollinger Band standard deviations
 RSI_PERIOD = 14
 
 # Position sizing
-MAX_POSITION_VALUE = 50    # Max $ per position (fits $100-200 account)
-MAX_POSITIONS = 5          # Hold max 5 stocks at once
+MAX_POSITION_VALUE = 1000  # Max $ per position
+MAX_POSITIONS = 8          # Hold max 8 stocks at once
 STOP_LOSS_PCT = 0.04       # 4% stop loss (tighter — prevents gap blowouts)
 TAKE_PROFIT_PCT = 0.08     # 8% take profit
 
