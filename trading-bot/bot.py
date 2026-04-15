@@ -30,27 +30,9 @@ from config import (
     WATCHLIST, SECTOR_MAP, MAX_POSITION_VALUE, MAX_POSITIONS, LOOKBACK_DAYS
 )
 
-# Telegram notifications
-import requests as _requests
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN") if __name__ != "__main__" else None
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID") if __name__ != "__main__" else None
-
-def _notify(msg: str):
-    """Send a Telegram message (plain text). Silent fail on any error."""
-    try:
-        token = os.getenv("TELEGRAM_TOKEN")
-        chat_id = os.getenv("TELEGRAM_CHAT_ID")
-        if not token or not chat_id:
-            return
-        _requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": msg},
-            timeout=5,
-        )
-    except Exception:
-        pass
+from notifications import notify
 from strategy import (
-    compute_indicators, should_buy, should_sell,
+    compute_indicators, should_buy, should_buy_trend, should_sell,
     should_short, should_cover,
     score_opportunity, get_atr_pct
 )
@@ -131,7 +113,7 @@ def place_buy(symbol: str, price: float, size_factor: float = 1.0):
     )
     result = trade_client.submit_order(order)
     log.info(f"📈 BUY {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
-    _notify(f"BUY {symbol} | {qty} @ ~${price:.2f} | Size: ${qty*price:.2f}")
+    notify(f"BUY {symbol} | {qty} @ ~${price:.2f} | Size: ${qty*price:.2f}")
     return result
 
 
@@ -145,7 +127,7 @@ def place_sell(symbol: str, qty: float, reason: str):
     )
     result = trade_client.submit_order(order)
     log.info(f"📉 SELL {qty} {symbol} | {reason} | Order: {result.id}")
-    _notify(f"SELL {symbol} | {reason}")
+    notify(f"SELL {symbol} | {reason}")
     return result
 
 
@@ -170,7 +152,7 @@ def place_short(symbol: str, price: float, size_factor: float = 1.0):
     )
     result = trade_client.submit_order(order)
     log.info(f"🔻 SHORT {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
-    _notify(f"SHORT {symbol} | {qty} @ ~${price:.2f}")
+    notify(f"SHORT {symbol} | {qty} @ ~${price:.2f}")
     return result
 
 
@@ -184,7 +166,7 @@ def place_cover(symbol: str, qty: float, reason: str):
     )
     result = trade_client.submit_order(order)
     log.info(f"🔺 COVER {qty} {symbol} | {reason} | Order: {result.id}")
-    _notify(f"COVER {symbol} | {reason}")
+    notify(f"COVER {symbol} | {reason}")
     return result
 
 
@@ -274,8 +256,11 @@ def run_strategy():
         log.info(f"At max positions ({MAX_POSITIONS}). No new entries.")
         return
 
-    long_opps = []   # (score, symbol, price, df, sentiment)
-    short_opps = []  # (score, symbol, price, df)
+    long_opps = []   # (score, symbol, price, df, sentiment, sector, signal)
+    short_opps = []  # (score, symbol, price, df, sector)
+    scanned = 0
+    signals = 0
+    blocked = 0
 
     # Track sectors already held to enforce diversification
     held_sectors = set(SECTOR_MAP.get(sym, sym) for sym in positions)
@@ -288,47 +273,62 @@ def run_strategy():
             df = compute_indicators(df)
             price = df.iloc[-1]["close"]
             atr_pct = get_atr_pct(df)
+            scanned += 1
 
-            # --- Long opportunities ---
-            if regime["allow_longs"] and should_buy(df):
+            # --- Long opportunities (mean-reversion OR trend-following) ---
+            long_signal = None
+            if regime["allow_longs"]:
+                if should_buy(df):
+                    long_signal = "mean-reversion"
+                elif should_buy_trend(df):
+                    long_signal = "trend-follow"
+
+            if long_signal:
+                signals += 1
                 # Sector diversification — skip if we already hold same sector
                 sector = SECTOR_MAP.get(symbol, symbol)
                 if sector in held_sectors:
-                    log.info(f"  SKIPPED {symbol} (long) — already hold {sector} sector")
+                    log.info(f"  SKIPPED {symbol} (long/{long_signal}) — already hold {sector} sector")
+                    blocked += 1
                     continue
 
                 # Earnings filter
                 earn = is_safe_from_earnings(symbol)
                 if not earn["safe"]:
-                    log.info(f"  SKIPPED {symbol} (long) — {earn['reason']}")
+                    log.info(f"  SKIPPED {symbol} (long/{long_signal}) — {earn['reason']}")
+                    blocked += 1
                     continue
 
                 # News sentiment filter
                 sentiment = get_news_sentiment(symbol, API_KEY, SECRET_KEY)
                 if not sentiment["ok_to_buy"]:
-                    log.info(f"  SKIPPED {symbol} (long) — bearish news ({sentiment['score']:.2f})")
+                    log.info(f"  SKIPPED {symbol} (long/{long_signal}) — bearish news ({sentiment['score']:.2f})")
+                    blocked += 1
                     continue
 
                 score = score_opportunity(df)
-                long_opps.append((score, symbol, price, df, sentiment, sector))
+                long_opps.append((score, symbol, price, df, sentiment, sector, long_signal))
                 log.info(
-                    f"  LONG signal: {symbol} | Score: {score} | "
+                    f"  LONG signal [{long_signal}]: {symbol} | Score: {score} | "
                     f"RSI: {df.iloc[-1]['rsi']:.1f} | ATR%: {atr_pct:.2f}% | "
                     f"News: {sentiment['verdict']} | Earnings: {earn['days_away']}d away"
                 )
 
             # --- Short opportunities ---
             elif regime["allow_shorts"] and should_short(df):
+                signals += 1
                 # Sector diversification
                 sector = SECTOR_MAP.get(symbol, symbol)
                 if sector in held_sectors:
                     log.info(f"  SKIPPED {symbol} (short) — already hold {sector} sector")
+                    blocked += 1
                     continue
 
                 # Earnings filter (avoid shorts near earnings too — gap risk)
                 earn = is_safe_from_earnings(symbol)
                 if not earn["safe"]:
                     log.info(f"  SKIPPED {symbol} (short) — {earn['reason']}")
+                    blocked += 1
                     continue
 
                 score = score_opportunity(df)
@@ -350,12 +350,12 @@ def run_strategy():
     entries = 0
     taken_sectors = set(held_sectors)
 
-    for score, symbol, price, df, sentiment, sector in long_opps:
+    for score, symbol, price, df, sentiment, sector, signal in long_opps:
         if entries >= slots:
             break
         if sector in taken_sectors:
             continue
-        log.info(f"Entering LONG: {symbol} (score={score}, news={sentiment['verdict']}, size={regime['size_factor']:.0%})")
+        log.info(f"Entering LONG [{signal}]: {symbol} (score={score}, news={sentiment['verdict']}, size={regime['size_factor']:.0%})")
         place_buy(symbol, price, size_factor=regime["size_factor"])
         taken_sectors.add(sector)
         entries += 1
@@ -369,6 +369,11 @@ def run_strategy():
         place_short(symbol, price, size_factor=regime["size_factor"])
         taken_sectors.add(sector)
         entries += 1
+
+    log.info(
+        f"SCAN SUMMARY: {scanned} scanned | {signals} signals | "
+        f"{blocked} blocked (regime/earnings/news/sector) | {entries} entered"
+    )
 
 
 def run_status():
@@ -414,7 +419,7 @@ def run_status():
             ((hour == 15 and minute >= 45) or (hour == 16 and minute <= 15))
         )
         if is_close_window:
-            _notify("\n".join(lines))
+            notify("\n".join(lines))
 
     except Exception as e:
         log.error(f"run_status error: {e}")

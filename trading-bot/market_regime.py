@@ -78,7 +78,8 @@ def get_market_regime(api_key: str, secret_key: str) -> dict:
             regime = "BEAR"
             allow_longs = True    # still trade longs but smaller
             allow_shorts = True   # fade overbought bounces in downtrend
-            size_factor = 0.5     # half size — more caution in downtrend
+            size_factor = 0.75    # reduced size — more caution in downtrend
+            log.info("Regime BEAR: trades will be sized down to 75% (size_factor=0.75)")
         else:
             regime = "MIXED"
             allow_longs = True

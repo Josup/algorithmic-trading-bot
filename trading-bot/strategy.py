@@ -17,6 +17,10 @@ import numpy as np
 import ta
 from config import RSI_PERIOD, RSI_OVERSOLD, RSI_OVERBOUGHT, BB_PERIOD, BB_STD
 
+EMA_FAST = 9
+EMA_SLOW = 21
+MA_TREND = 200  # 200-hour MA
+
 
 def compute_indicators(df: pd.DataFrame) -> pd.DataFrame:
     """Add RSI, Bollinger Bands, and ATR to a price DataFrame."""
@@ -74,6 +78,27 @@ def should_buy(df: pd.DataFrame) -> bool:
     # occur on quiet pullbacks. High volume = panic selling, not our setup.
 
     return rsi_oversold and below_bb and rsi_turning and above_trend
+
+
+def should_buy_trend(df: pd.DataFrame) -> bool:
+    """
+    Trend-following buy signal:
+    - EMA9 crosses above EMA21 (bullish momentum cross)
+    - Price is above the 200-hour MA (confirmed uptrend)
+    """
+    if len(df) < MA_TREND + 5:
+        return False
+
+    close = df["close"]
+    ema_fast = close.ewm(span=EMA_FAST, adjust=False).mean()
+    ema_slow = close.ewm(span=EMA_SLOW, adjust=False).mean()
+    ma200 = close.rolling(MA_TREND).mean()
+
+    # EMA9 crossed above EMA21 on the latest bar (was below previous bar)
+    crossed_up = (ema_fast.iloc[-1] > ema_slow.iloc[-1]) and (ema_fast.iloc[-2] <= ema_slow.iloc[-2])
+    above_ma200 = close.iloc[-1] > ma200.iloc[-1]
+
+    return crossed_up and above_ma200
 
 
 def should_short(df: pd.DataFrame) -> bool:
