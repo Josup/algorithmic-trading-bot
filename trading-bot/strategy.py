@@ -94,11 +94,14 @@ def should_buy_trend(df: pd.DataFrame) -> bool:
     ema_slow = close.ewm(span=EMA_SLOW, adjust=False).mean()
     ma200 = close.rolling(MA_TREND).mean()
 
-    # EMA9 crossed above EMA21 on the latest bar (was below previous bar)
-    crossed_up = (ema_fast.iloc[-1] > ema_slow.iloc[-1]) and (ema_fast.iloc[-2] <= ema_slow.iloc[-2])
+    # EMA9 is above EMA21 (trend active, not just on crossover bar)
+    ema_above = ema_fast.iloc[-1] > ema_slow.iloc[-1]
+    # RSI in momentum zone — not overbought
+    rsi = df["rsi"].iloc[-1]
+    rsi_ok = 45 < rsi < 70
     above_ma200 = close.iloc[-1] > ma200.iloc[-1]
 
-    return crossed_up and above_ma200
+    return ema_above and rsi_ok and above_ma200
 
 
 def should_short(df: pd.DataFrame) -> bool:
