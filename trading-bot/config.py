@@ -44,7 +44,7 @@ SECTOR_MAP = {
 
 # Mean-reversion entry signals
 RSI_OVERSOLD = 35          # Tighter on hourly to keep win rate high
-RSI_OVERBOUGHT = 60        # Sell when RSI rises above this
+RSI_OVERBOUGHT = 70        # Sell when RSI rises above this
 BB_PERIOD = 20             # Bollinger Band period
 BB_STD = 2.0               # Bollinger Band standard deviations
 RSI_PERIOD = 14
@@ -53,7 +53,7 @@ RSI_PERIOD = 14
 MAX_POSITION_VALUE = 1000  # Max $ per position
 MAX_POSITIONS = 8          # Hold max 8 stocks at once
 STOP_LOSS_PCT = 0.04       # 4% stop loss (tighter — prevents gap blowouts)
-TAKE_PROFIT_PCT = 0.08     # 8% take profit
+TAKE_PROFIT_PCT = 0.12     # 12% take profit — let winners run
 
 # Timeframe
 BAR_TIMEFRAME = "1Hour"    # Hourly bars for more signals
