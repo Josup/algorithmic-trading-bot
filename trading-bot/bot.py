@@ -262,8 +262,11 @@ def run_strategy():
     signals = 0
     blocked = 0
 
-    # Track sectors already held to enforce diversification
-    held_sectors = set(SECTOR_MAP.get(sym, sym) for sym in positions)
+    # Track sectors already held to enforce diversification (max 2 per sector)
+    MAX_PER_SECTOR = 2
+    from collections import Counter
+    held_sector_counts = Counter(SECTOR_MAP.get(sym, sym) for sym in positions)
+    held_sectors = {s for s, count in held_sector_counts.items() if count >= MAX_PER_SECTOR}
 
     for symbol in WATCHLIST:
         if symbol in positions:
@@ -348,7 +351,8 @@ def run_strategy():
     short_opps.sort(reverse=True)
 
     entries = 0
-    taken_sectors = set(held_sectors)
+    taken_sector_counts = Counter(held_sector_counts)
+    taken_sectors = {s for s, count in taken_sector_counts.items() if count >= MAX_PER_SECTOR}
 
     for score, symbol, price, df, sentiment, sector, signal in long_opps:
         if entries >= slots:
@@ -357,7 +361,9 @@ def run_strategy():
             continue
         log.info(f"Entering LONG [{signal}]: {symbol} (score={score}, news={sentiment['verdict']}, size={regime['size_factor']:.0%})")
         place_buy(symbol, price, size_factor=regime["size_factor"])
-        taken_sectors.add(sector)
+        taken_sector_counts[sector] += 1
+        if taken_sector_counts[sector] >= MAX_PER_SECTOR:
+            taken_sectors.add(sector)
         entries += 1
 
     for score, symbol, price, df, sector in short_opps:
@@ -367,7 +373,9 @@ def run_strategy():
             continue
         log.info(f"Entering SHORT: {symbol} (score={score}, regime={regime['regime']})")
         place_short(symbol, price, size_factor=regime["size_factor"])
-        taken_sectors.add(sector)
+        taken_sector_counts[sector] += 1
+        if taken_sector_counts[sector] >= MAX_PER_SECTOR:
+            taken_sectors.add(sector)
         entries += 1
 
     log.info(
