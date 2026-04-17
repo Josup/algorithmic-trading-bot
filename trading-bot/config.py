@@ -50,7 +50,11 @@ BB_STD = 2.0               # Bollinger Band standard deviations
 RSI_PERIOD = 14
 
 # Position sizing
-MAX_POSITION_VALUE = 1000  # Max $ per position
+MAX_POSITION_VALUE = 1000  # Max $ per position — PAPER TRADING
+LIVE_POSITION_VALUE = 100  # Max $ per position — LIVE ($1k account, 8-10 positions + cash buffer)
+                           # To go live: replace MAX_POSITION_VALUE with LIVE_POSITION_VALUE in place_buy/place_short
+
+MIN_STOCK_PRICE = 30       # Skip stocks under $30 — reduces slippage on cheap/illiquid names
 MAX_POSITIONS = 8          # Hold max 8 stocks at once
 STOP_LOSS_PCT = 0.04       # 4% stop loss (tighter — prevents gap blowouts)
 TAKE_PROFIT_PCT = 0.12     # 12% take profit — let winners run

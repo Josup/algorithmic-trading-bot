@@ -18,8 +18,8 @@ import logging
 from datetime import datetime, timedelta
 import pandas as pd
 from alpaca.trading.client import TradingClient
-from alpaca.trading.requests import MarketOrderRequest
-from alpaca.trading.enums import OrderSide, TimeInForce
+from alpaca.trading.requests import MarketOrderRequest, LimitOrderRequest, GetOrderByIdRequest
+from alpaca.trading.enums import OrderSide, TimeInForce, OrderStatus
 from alpaca.data.historical import StockHistoricalDataClient
 from alpaca.data.requests import StockBarsRequest
 from alpaca.data.timeframe import TimeFrame
@@ -27,7 +27,8 @@ import schedule
 
 from config import (
     API_KEY, SECRET_KEY, BASE_URL,
-    WATCHLIST, SECTOR_MAP, MAX_POSITION_VALUE, MAX_POSITIONS, LOOKBACK_DAYS
+    WATCHLIST, SECTOR_MAP, MAX_POSITION_VALUE, MAX_POSITIONS, LOOKBACK_DAYS,
+    MIN_STOCK_PRICE
 )
 
 from notifications import notify
@@ -92,8 +93,30 @@ def get_buying_power() -> float:
     return float(get_account().cash)
 
 
+def wait_for_fill(order_id: str, timeout: int = 30) -> bool:
+    """Poll order status every 5s up to timeout seconds. Cancel if unfilled. Returns True if filled."""
+    for _ in range(timeout // 5):
+        time.sleep(5)
+        try:
+            o = trade_client.get_order_by_id(order_id)
+            if o.status == OrderStatus.FILLED:
+                return True
+            if o.status in (OrderStatus.CANCELED, OrderStatus.EXPIRED, OrderStatus.REJECTED):
+                log.warning(f"Order {order_id} ended with status: {o.status}")
+                return False
+        except Exception as e:
+            log.warning(f"Fill check error for {order_id}: {e}")
+    # Timeout — cancel the order
+    try:
+        trade_client.cancel_order_by_id(order_id)
+        log.warning(f"Order {order_id} not filled in {timeout}s — cancelled")
+    except Exception as e:
+        log.warning(f"Cancel failed for {order_id}: {e}")
+    return False
+
+
 def place_buy(symbol: str, price: float, size_factor: float = 1.0):
-    """Place a market buy order. size_factor scales position size (0.5 = half size)."""
+    """Place a limit buy order (price + 0.2% to ensure fill). Confirms fill within 30s."""
     buying_power = get_buying_power()
     amount = min(MAX_POSITION_VALUE * size_factor, buying_power * 0.95)
 
@@ -105,34 +128,51 @@ def place_buy(symbol: str, price: float, size_factor: float = 1.0):
     if qty <= 0:
         return
 
-    order = MarketOrderRequest(
+    limit_price = round(price * 1.002, 2)  # 0.2% above — ensures fill on liquid stocks
+    order = LimitOrderRequest(
         symbol=symbol,
         qty=qty,
         side=OrderSide.BUY,
         time_in_force=TimeInForce.DAY,
+        limit_price=limit_price,
     )
     result = trade_client.submit_order(order)
-    log.info(f"📈 BUY {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
+    log.info(f"📈 BUY {qty} {symbol} @ limit ${limit_price:.2f} | Order: {result.id}")
+    if not wait_for_fill(result.id):
+        log.warning(f"BUY {symbol} did not fill — skipping")
+        notify(f"BUY {symbol} UNFILLED — cancelled after 30s")
+        return None
     notify(f"BUY {symbol} | {qty} @ ~${price:.2f} | Size: ${qty*price:.2f}")
     return result
 
 
-def place_sell(symbol: str, qty: float, reason: str):
-    """Close a long position."""
-    order = MarketOrderRequest(
-        symbol=symbol,
-        qty=abs(float(qty)),
-        side=OrderSide.SELL,
-        time_in_force=TimeInForce.DAY,
-    )
+def place_sell(symbol: str, qty: float, reason: str, price: float = None):
+    """Close a long position with a limit order (0.2% below market)."""
+    if price is None:
+        # Fall back to market order if no price provided
+        order = MarketOrderRequest(
+            symbol=symbol, qty=abs(float(qty)),
+            side=OrderSide.SELL, time_in_force=TimeInForce.DAY,
+        )
+    else:
+        limit_price = round(price * 0.998, 2)
+        order = LimitOrderRequest(
+            symbol=symbol, qty=abs(float(qty)),
+            side=OrderSide.SELL, time_in_force=TimeInForce.DAY,
+            limit_price=limit_price,
+        )
     result = trade_client.submit_order(order)
     log.info(f"📉 SELL {qty} {symbol} | {reason} | Order: {result.id}")
+    if price and not wait_for_fill(result.id):
+        log.warning(f"SELL {symbol} did not fill")
+        notify(f"SELL {symbol} UNFILLED — cancelled after 30s")
+        return None
     notify(f"SELL {symbol} | {reason}")
     return result
 
 
 def place_short(symbol: str, price: float, size_factor: float = 1.0):
-    """Place a short sell order (sell to open)."""
+    """Place a limit short sell order (0.2% below market). Confirms fill within 30s."""
     buying_power = get_buying_power()
     amount = min(MAX_POSITION_VALUE * size_factor, buying_power * 0.95)
 
@@ -144,28 +184,44 @@ def place_short(symbol: str, price: float, size_factor: float = 1.0):
     if qty <= 0:
         return
 
-    order = MarketOrderRequest(
+    limit_price = round(price * 0.998, 2)  # 0.2% below — ensures fill on liquid stocks
+    order = LimitOrderRequest(
         symbol=symbol,
         qty=qty,
         side=OrderSide.SELL,
         time_in_force=TimeInForce.DAY,
+        limit_price=limit_price,
     )
     result = trade_client.submit_order(order)
-    log.info(f"🔻 SHORT {qty} {symbol} @ ~${price:.2f} | Order: {result.id}")
+    log.info(f"🔻 SHORT {qty} {symbol} @ limit ${limit_price:.2f} | Order: {result.id}")
+    if not wait_for_fill(result.id):
+        log.warning(f"SHORT {symbol} did not fill — skipping")
+        notify(f"SHORT {symbol} UNFILLED — cancelled after 30s")
+        return None
     notify(f"SHORT {symbol} | {qty} @ ~${price:.2f}")
     return result
 
 
-def place_cover(symbol: str, qty: float, reason: str):
-    """Cover (close) a short position (buy to close)."""
-    order = MarketOrderRequest(
-        symbol=symbol,
-        qty=abs(float(qty)),
-        side=OrderSide.BUY,
-        time_in_force=TimeInForce.DAY,
-    )
+def place_cover(symbol: str, qty: float, reason: str, price: float = None):
+    """Cover (close) a short position with a limit order (0.2% above market)."""
+    if price is None:
+        order = MarketOrderRequest(
+            symbol=symbol, qty=abs(float(qty)),
+            side=OrderSide.BUY, time_in_force=TimeInForce.DAY,
+        )
+    else:
+        limit_price = round(price * 1.002, 2)
+        order = LimitOrderRequest(
+            symbol=symbol, qty=abs(float(qty)),
+            side=OrderSide.BUY, time_in_force=TimeInForce.DAY,
+            limit_price=limit_price,
+        )
     result = trade_client.submit_order(order)
     log.info(f"🔺 COVER {qty} {symbol} | {reason} | Order: {result.id}")
+    if price and not wait_for_fill(result.id):
+        log.warning(f"COVER {symbol} did not fill")
+        notify(f"COVER {symbol} UNFILLED — cancelled after 30s")
+        return None
     notify(f"COVER {symbol} | {reason}")
     return result
 
@@ -276,6 +332,12 @@ def run_strategy():
             df = compute_indicators(df)
             price = df.iloc[-1]["close"]
             atr_pct = get_atr_pct(df)
+
+            # Min price filter — skip cheap/illiquid stocks to reduce live slippage
+            if price < MIN_STOCK_PRICE:
+                log.info(f"  SKIPPED {symbol} — price ${price:.2f} below MIN_STOCK_PRICE (${MIN_STOCK_PRICE})")
+                continue
+
             scanned += 1
 
             # --- Long opportunities (mean-reversion OR trend-following) ---
