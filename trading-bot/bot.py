@@ -340,13 +340,12 @@ def run_strategy():
 
             scanned += 1
 
-            # --- Long opportunities (mean-reversion OR trend-following) ---
+            # --- Long opportunities (mean-reversion only) ---
             long_signal = None
             if regime["allow_longs"]:
                 if should_buy(df):
                     long_signal = "mean-reversion"
-                elif should_buy_trend(df):
-                    long_signal = "trend-follow"
+                # Trend-follow signal disabled — underperforming (16% win rate vs 43% MR)
 
             if long_signal:
                 signals += 1
