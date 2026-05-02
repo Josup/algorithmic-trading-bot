@@ -56,8 +56,9 @@ LIVE_POSITION_VALUE = 100  # Max $ per position — LIVE ($1k account, 8-10 posi
 
 MIN_STOCK_PRICE = 30       # Skip stocks under $30 — reduces slippage on cheap/illiquid names
 MAX_POSITIONS = 8          # Hold max 8 stocks at once
-STOP_LOSS_PCT = 0.04       # 4% stop loss (tighter — prevents gap blowouts)
+STOP_LOSS_PCT = 0.035      # 3.5% stop loss (tighter — prevents gap blowouts & outlier losses)
 TAKE_PROFIT_PCT = 0.12     # 12% take profit — let winners run
+                           # NOTE: Profit factor is 0.36x (avg loss 2.7x avg win). Iterate on TP next.
 
 # Timeframe
 BAR_TIMEFRAME = "1Hour"    # Hourly bars for more signals

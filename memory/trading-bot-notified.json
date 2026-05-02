@@ -1,0 +1,1731 @@
+{
+  "notified": [
+    {
+      "orderId": "ceafe0c7-c70d-4d51-9462-3903689428dd",
+      "type": "BUY",
+      "symbol": "F",
+      "shares": 2.2143,
+      "price": 11.29,
+      "time": "2026-03-30T14:01:30",
+      "notifiedAt": "2026-04-03T13:30:00Z"
+    },
+    {
+      "orderId": "2ae6dad8-e3cc-431b-bb0e-1ab49c15bf0e",
+      "type": "BUY",
+      "symbol": "TXN",
+      "shares": 0.1329,
+      "price": 188.05,
+      "time": "2026-03-30T15:02:03",
+      "notifiedAt": "2026-04-03T13:30:00Z"
+    },
+    {
+      "orderId": "130b0ded-dc7a-448d-a43d-1416a19305a3",
+      "type": "SELL",
+      "symbol": "F",
+      "shares": 2.2143,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-03-31T09:47:38",
+      "notifiedAt": "2026-03-31T14:18:00Z"
+    },
+    {
+      "orderId": "679114e4-5463-4273-ac47-93c7e1487081",
+      "type": "SELL",
+      "symbol": "TXN",
+      "shares": 0.1329,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-03-31T10:18:06",
+      "notifiedAt": "2026-03-31T14:30:00Z"
+    },
+    {
+      "orderId": "3dae4204-b145-44e2-93c4-be8a38472904",
+      "type": "BUY",
+      "symbol": "HAL",
+      "shares": 0.6531,
+      "price": 38.28,
+      "time": "2026-04-01T09:54:21",
+      "notifiedAt": "2026-04-03T13:30:00Z"
+    },
+    {
+      "orderId": "476a348f-9085-43cc-bc21-b58d9c13a4bd",
+      "type": "SELL",
+      "symbol": "HAL",
+      "shares": 0.6531,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-02T09:46:56",
+      "notifiedAt": "2026-04-03T13:30:00Z"
+    },
+    {
+      "orderId": "7896a5b2-ea2f-4280-831b-2ae91e9d5313",
+      "type": "BUY",
+      "symbol": "QCOM",
+      "shares": 0.1986,
+      "price": 125.86,
+      "time": "2026-04-02T09:48:51",
+      "notifiedAt": "2026-04-03T13:30:00Z"
+    },
+    {
+      "orderId": "9b0c0133-9573-49df-8ba5-7fb4b11a6391",
+      "type": "BUY",
+      "symbol": "BLK",
+      "shares": 0.0266,
+      "price": 940.00,
+      "time": "2026-04-02T11:22:56",
+      "notifiedAt": "2026-04-03T13:30:00Z"
+    },
+    {
+      "orderId": "79668328-e74b-4c28-aa60-01d118b890de",
+      "type": "SELL",
+      "symbol": "BLK",
+      "shares": 0.0266,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-02T14:26:38",
+      "notifiedAt": "2026-04-03T13:30:00Z"
+    },
+    {
+      "orderId": "6c058c01-8eb1-480e-9e00-b827f1761fe4",
+      "type": "SELL",
+      "symbol": "QCOM",
+      "shares": 0.1986,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-06T09:45:30",
+      "notifiedAt": "2026-04-06T14:00:00Z"
+    },
+    {
+      "orderId": "b21ad822-e6f1-4ce6-bf1b-c8dc59e55ca7",
+      "type": "BUY",
+      "symbol": "GOOGL",
+      "shares": 0.637,
+      "price": 313.97,
+      "time": "2026-04-13T09:32:29",
+      "notifiedAt": "2026-04-13T14:00:00Z"
+    },
+    {
+      "orderId": "7335afea-e0d6-4538-847f-b7789e8e558e",
+      "type": "BUY",
+      "symbol": "SLB",
+      "shares": 3.7994,
+      "price": 52.64,
+      "time": "2026-04-13T09:32:30",
+      "notifiedAt": "2026-04-13T14:00:00Z"
+    },
+    {
+      "orderId": "798529e4-3bda-4c82-b789-79722b7a35eb",
+      "type": "BUY",
+      "symbol": "UNH",
+      "shares": 0.6612,
+      "price": 302.50,
+      "time": "2026-04-13T09:32:30",
+      "notifiedAt": "2026-04-13T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "4032bb67-112c-46bc-8b1a-e108e50d5ff8",
+      "type": "SELL",
+      "symbol": "SLB",
+      "shares": 3.7994,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-13T10:02:32",
+      "notifiedAt": "2026-04-13T14:30:00Z"
+    },
+    {
+      "orderId": "9c0e5806-7b8c-41fd-b5fb-566278881730",
+      "type": "BUY",
+      "symbol": "SBUX",
+      "shares": 2.0638,
+      "price": 96.91,
+      "time": "2026-04-13T10:02:39",
+      "notifiedAt": "2026-04-13T14:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "149cd209-1799-481f-a430-5cd41e39e68b",
+      "type": "SELL",
+      "symbol": "SBUX",
+      "shares": 2.0638,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-13T10:32:45",
+      "notifiedAt": "2026-04-13T15:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "9e2bd991-cde4-47a4-8fa6-96736730da6f",
+      "type": "SELL",
+      "symbol": "GOOGL",
+      "shares": 0.637,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-13T13:04:41",
+      "notifiedAt": "2026-04-13T17:30:00Z"
+    },
+    {
+      "orderId": "850cc433-c5ee-4e29-aa3c-a8320b5b0dc0",
+      "type": "SELL",
+      "symbol": "UNH",
+      "shares": 0.6612,
+      "reason": "RSI overbought (63.7)",
+      "time": "2026-04-13T13:04:42",
+      "notifiedAt": "2026-04-13T17:30:00Z"
+    },
+    {
+      "orderId": "231644d3-f7eb-47c7-ac81-2ad135fb74b8",
+      "type": "BUY",
+      "symbol": "GS",
+      "shares": 0.2291,
+      "price": 873.14,
+      "time": "2026-04-13T13:04:54",
+      "notifiedAt": "2026-04-13T17:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "63262ee1-2851-40c9-822f-ac5f6ed1d4ce",
+      "type": "BUY",
+      "symbol": "MSFT",
+      "shares": 0.5273,
+      "price": 379.32,
+      "time": "2026-04-13T14:06:09",
+      "notifiedAt": "2026-04-13T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "c49c6e3e-ec58-411e-8400-a241d076ba02",
+      "type": "SELL",
+      "symbol": "MSFT",
+      "shares": 0.5273,
+      "reason": "RSI overbought (70.5)",
+      "time": "2026-04-13T14:36:36",
+      "notifiedAt": "2026-04-13T19:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "8b5c3b41-2383-415a-b349-79614ff6f1a7",
+      "type": "BUY",
+      "symbol": "UNH",
+      "shares": 0.6504,
+      "price": 307.52,
+      "time": "2026-04-13T15:07:21",
+      "notifiedAt": "2026-04-13T19:30:00Z"
+    },
+    {
+      "orderId": "a4bb6fde-167e-47a6-897d-10cf24c89987",
+      "type": "BUY",
+      "symbol": "GOOGL",
+      "shares": 0.6276,
+      "price": 318.67,
+      "time": "2026-04-13T15:07:23",
+      "notifiedAt": "2026-04-13T19:30:00Z"
+    },
+    {
+      "orderId": "829154d5-7256-4f78-8cc6-9871e88c210b",
+      "type": "BUY",
+      "symbol": "DIS",
+      "shares": 1.9954,
+      "price": 100.23,
+      "time": "2026-04-13T15:07:25",
+      "notifiedAt": "2026-04-13T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "e2f32e44-ad04-46cc-b2fd-ec654c5291a6",
+      "type": "SELL",
+      "symbol": "DIS",
+      "shares": 1.9954,
+      "reason": "RSI overbought (65.7)",
+      "time": "2026-04-13T15:37:50",
+      "notifiedAt": "2026-04-14T13:00:00Z"
+    },
+    {
+      "orderId": "e503145a-1cd5-42a8-8de9-0684ed4f9682",
+      "type": "SELL",
+      "symbol": "GOOGL",
+      "shares": 0.6276,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-13T15:37:50",
+      "notifiedAt": "2026-04-14T13:00:00Z"
+    },
+    {
+      "orderId": "52f3207b-4927-4771-95bf-6d663a127397",
+      "type": "SELL",
+      "symbol": "UNH",
+      "shares": 0.6504,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-13T15:37:51",
+      "notifiedAt": "2026-04-14T13:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "b099e996-425e-4810-a36a-d1c7ee40902d",
+      "type": "SELL",
+      "symbol": "GS",
+      "shares": 0.2291,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-14T11:05:37",
+      "notifiedAt": "2026-04-14T15:30:00Z"
+    },
+    {
+      "orderId": "58d9d41e-0437-4a18-82da-116826cf748c",
+      "type": "BUY",
+      "symbol": "AAPL",
+      "shares": 0.7716,
+      "price": 259.19,
+      "time": "2026-04-14T11:06:00",
+      "notifiedAt": "2026-04-14T15:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "66e1ac31-1d04-4a3f-b838-d975b030c74e",
+      "type": "SELL",
+      "symbol": "AAPL",
+      "shares": 0.7716,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-14T11:37:03",
+      "notifiedAt": "2026-04-14T16:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "17189d9c-bad8-4cea-81ae-e3294f4c97f7",
+      "type": "BUY",
+      "symbol": "COST",
+      "shares": 0.2047,
+      "price": 977.00,
+      "time": "2026-04-14T12:07:24",
+      "notifiedAt": "2026-04-14T16:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "a98a3c96-eaec-44c9-8f5f-a1d772d2af67",
+      "type": "BUY",
+      "symbol": "GS",
+      "shares": 0.2218,
+      "price": 901.58,
+      "time": "2026-04-14T14:10:27",
+      "notifiedAt": "2026-04-14T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "8058cca0-b34c-4d7d-bcff-b05b8791fecd",
+      "type": "SELL",
+      "symbol": "GS",
+      "shares": 0.2218,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-14T14:40:30",
+      "notifiedAt": "2026-04-14T19:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "33489f15-4152-40c5-a4e3-f9264a36a29b",
+      "type": "BUY",
+      "symbol": "COP",
+      "shares": 1.6836,
+      "price": 118.79,
+      "time": "2026-04-14T15:11:11",
+      "notifiedAt": "2026-04-14T19:30:00Z"
+    },
+    {
+      "orderId": "c04be8e6-503d-4415-abd7-9b8ee4231be7",
+      "type": "BUY",
+      "symbol": "WFC",
+      "shares": 2.4245,
+      "price": 82.49,
+      "time": "2026-04-14T15:11:13",
+      "notifiedAt": "2026-04-14T19:30:00Z"
+    },
+    {
+      "orderId": "682dc6a9-01ab-4d4d-af86-d4de698a3552",
+      "type": "BUY",
+      "symbol": "GILD",
+      "shares": 1.4254,
+      "price": 140.31,
+      "time": "2026-04-14T15:11:14",
+      "notifiedAt": "2026-04-14T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "ed036865-28b6-4d26-baaf-8eab2613f8a8",
+      "type": "BUY",
+      "symbol": "AMD",
+      "shares": 3.9554,
+      "price": 252.82,
+      "time": "2026-04-15T11:45:02",
+      "notifiedAt": "2026-04-15T16:00:00Z"
+    },
+    {
+      "orderId": "a251e503-4a3e-41b7-9205-95485121c4d0",
+      "type": "BUY",
+      "symbol": "GILD",
+      "shares": 7.1073,
+      "price": 140.70,
+      "time": "2026-04-15T11:45:03",
+      "notifiedAt": "2026-04-15T16:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "304a24eb-e660-475a-90de-bfb081677d29",
+      "type": "SELL",
+      "symbol": "AMD",
+      "shares": 3.9554,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-15T12:15:17",
+      "notifiedAt": "2026-04-15T16:30:00Z"
+    },
+    {
+      "orderId": "268c6a2c-11a0-4fbc-81af-fd32b1988c1d",
+      "type": "SELL",
+      "symbol": "GILD",
+      "shares": 7.1073,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-15T12:15:19",
+      "notifiedAt": "2026-04-15T16:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "3f55f92c-d48c-4c1e-99bc-3ea480d980fe",
+      "type": "BUY",
+      "symbol": "AMD",
+      "shares": 3.9589,
+      "price": 252.60,
+      "time": "2026-04-15T12:46:01",
+      "notifiedAt": "2026-04-15T17:00:00Z"
+    },
+    {
+      "orderId": "c34fe2c5-380f-4a14-a2ec-b9100f1af739",
+      "type": "BUY",
+      "symbol": "GILD",
+      "shares": 7.1073,
+      "price": 140.70,
+      "time": "2026-04-15T12:46:02",
+      "notifiedAt": "2026-04-15T17:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "3bd4c5fe-cb16-409b-a9e2-369a5c7306ce",
+      "type": "SELL",
+      "symbol": "AMD",
+      "shares": 3.9589,
+      "reason": "RSI overbought (68.5)",
+      "time": "2026-04-15T13:16:10",
+      "notifiedAt": "2026-04-15T17:30:00Z"
+    },
+    {
+      "orderId": "453bc717-bbd6-4d89-9d3c-53e2c86a6af6",
+      "type": "SELL",
+      "symbol": "COST",
+      "shares": 0.2047,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-15T13:16:12",
+      "notifiedAt": "2026-04-15T17:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "7067aaec-58d6-4873-b7d1-618d621a1508",
+      "type": "BUY",
+      "symbol": "AMD",
+      "shares": 3.9128,
+      "price": 255.57,
+      "time": "2026-04-15T13:46:49",
+      "notifiedAt": "2026-04-15T18:00:00Z"
+    },
+    {
+      "orderId": "85842b53-37a4-4b78-86f6-77cbbd2f1eda",
+      "type": "BUY",
+      "symbol": "F",
+      "shares": 79.3966,
+      "price": 12.60,
+      "time": "2026-04-15T13:46:49",
+      "notifiedAt": "2026-04-15T18:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "2b2bc8d8-bc4c-49e4-8b4b-513a575eec7a",
+      "type": "SELL",
+      "symbol": "AMD",
+      "shares": 3.9128,
+      "reason": "RSI overbought (71.0)",
+      "time": "2026-04-15T14:01:38",
+      "notifiedAt": "2026-04-15T18:30:00Z"
+    },
+    {
+      "orderId": "d0b9a175-bbd3-45df-970d-6106e294d1aa",
+      "type": "SELL",
+      "symbol": "COP",
+      "shares": 1.6836,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-15T14:01:38",
+      "notifiedAt": "2026-04-15T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "72380e93-8fd9-4d56-91ab-23e9894f848b",
+      "type": "BUY",
+      "symbol": "INTC",
+      "shares": 15.3057,
+      "price": 65.33,
+      "time": "2026-04-15T14:32:20",
+      "notifiedAt": "2026-04-15T19:00:00Z"
+    },
+    {
+      "orderId": "6b250ae1-9683-4b55-8a4e-4db9c58d80f2",
+      "type": "BUY",
+      "symbol": "SLB",
+      "shares": 19.0006,
+      "price": 52.63,
+      "time": "2026-04-15T14:32:24",
+      "notifiedAt": "2026-04-15T19:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "7c81a441-e732-428d-ad6d-17f5e9652cd2",
+      "type": "SELL",
+      "symbol": "INTC",
+      "shares": 15.3057,
+      "reason": "RSI overbought (62.5)",
+      "time": "2026-04-15T15:02:51",
+      "notifiedAt": "2026-04-15T19:30:00Z"
+    },
+    {
+      "orderId": "eb70d5b2-3b8c-4327-ab13-29a90346f9a0",
+      "type": "SELL",
+      "symbol": "SLB",
+      "shares": 19.0006,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-15T15:02:52",
+      "notifiedAt": "2026-04-15T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "f24a8ace-87e2-4b36-ad43-88f2069ce4c0",
+      "type": "BUY",
+      "symbol": "INTC",
+      "shares": 15.3043,
+      "price": 65.34,
+      "time": "2026-04-15T15:33:23",
+      "notifiedAt": "2026-04-16T13:39:00Z"
+    },
+    {
+      "orderId": "41d7f2f3-7cc5-4658-beca-a11ea0890222",
+      "type": "BUY",
+      "symbol": "SLB",
+      "shares": 19.305,
+      "price": 51.80,
+      "time": "2026-04-15T15:33:24",
+      "notifiedAt": "2026-04-16T13:39:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "433ed7c8-682d-4b5f-b789-9231940e2ea6",
+      "type": "SELL",
+      "symbol": "F",
+      "shares": 79.3966,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-16T09:40:32",
+      "notifiedAt": "2026-04-16T14:00:00Z"
+    },
+    {
+      "orderId": "77d2f035-e2ae-4f98-9efd-89a1790c799d",
+      "type": "SELL",
+      "symbol": "INTC",
+      "shares": 15.3043,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-16T09:40:35",
+      "notifiedAt": "2026-04-16T14:00:00Z"
+    },
+    {
+      "orderId": "53792ae3-4b36-4a46-b71b-16a7c0ee4bc3",
+      "type": "SELL",
+      "symbol": "SLB",
+      "shares": 19.305,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-16T09:40:37",
+      "notifiedAt": "2026-04-16T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "2e937044-2b20-49d8-a45b-ef3259ec52d7",
+      "type": "SELL",
+      "symbol": "WFC",
+      "shares": 2.4245,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-17T10:46:50",
+      "notifiedAt": "2026-04-17T15:00:00Z"
+    },
+    {
+      "orderId": "76cd069a-3038-4d33-b200-2ebf01449c51",
+      "type": "BUY",
+      "symbol": "NKE",
+      "shares": 21.7391,
+      "price": 46.00,
+      "time": "2026-04-17T10:47:19",
+      "notifiedAt": "2026-04-17T15:00:00Z"
+    },
+    {
+      "orderId": "30c8df08-8b7c-41f4-9808-7bc92618827c",
+      "type": "BUY",
+      "symbol": "QCOM",
+      "shares": 7.3784,
+      "price": 135.53,
+      "time": "2026-04-17T10:47:25",
+      "notifiedAt": "2026-04-17T15:00:00Z"
+    },
+    {
+      "orderId": "76fa099c-4073-425c-84e7-ae19a9240f6f",
+      "type": "BUY",
+      "symbol": "NVDA",
+      "shares": 5.0354,
+      "price": 198.59,
+      "time": "2026-04-17T10:47:27",
+      "notifiedAt": "2026-04-17T15:00:00Z"
+    },
+    {
+      "orderId": "76a238ac-129b-4481-a6b5-abc5df2be4af",
+      "type": "BUY",
+      "symbol": "AMGN",
+      "shares": 2.8532,
+      "price": 350.48,
+      "time": "2026-04-17T10:47:28",
+      "notifiedAt": "2026-04-17T15:00:00Z"
+    },
+    {
+      "orderId": "c04bc1bf-1779-4b24-8bc1-4ed33388efec",
+      "type": "BUY",
+      "symbol": "DIS",
+      "shares": 9.6348,
+      "price": 103.79,
+      "time": "2026-04-17T10:47:32",
+      "notifiedAt": "2026-04-17T15:00:00Z"
+    },
+    {
+      "orderId": "4e784847-04ab-4d71-924d-f0ae55d7f364",
+      "type": "BUY",
+      "symbol": "JPM",
+      "shares": 3.2104,
+      "price": 311.49,
+      "time": "2026-04-17T10:47:33",
+      "notifiedAt": "2026-04-17T15:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "627de97c-7017-4021-a8f9-f106aeb8ad6a",
+      "type": "SELL",
+      "symbol": "NKE",
+      "shares": 21.7391,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-17T11:17:07",
+      "notifiedAt": "2026-04-17T15:30:00Z"
+    },
+    {
+      "orderId": "4aeed77c-4839-42dd-a379-bcf1d23dbb5f",
+      "type": "SELL",
+      "symbol": "NVDA",
+      "shares": 5.0354,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-17T11:17:08",
+      "notifiedAt": "2026-04-17T15:30:00Z"
+    },
+    {
+      "orderId": "2a4139fa-0d2c-49fa-b153-84d0d0cf14c2",
+      "type": "SELL",
+      "symbol": "QCOM",
+      "shares": 7.3784,
+      "reason": "Price crossed above BB mid (mean restored)",
+      "time": "2026-04-17T11:17:08",
+      "notifiedAt": "2026-04-17T15:30:00Z"
+    },
+    {
+      "orderId": "167dbc1c-90ab-4e37-8dd9-6b61615d1fc0",
+      "type": "BUY",
+      "symbol": "HAL",
+      "shares": 26.2123,
+      "price": 38.15,
+      "time": "2026-04-17T11:17:18",
+      "notifiedAt": "2026-04-17T15:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "e60c5316-636e-4379-a5c7-5e653bb961ba",
+      "type": "SELL", "symbol": "AMGN", "shares": 2.8532,
+      "reason": "Price crossed above BB mid", "time": "2026-04-17T11:17:03", "notifiedAt": "2026-04-17T16:00:00Z"
+    },
+    {
+      "orderId": "35322466-b955-4ccb-98ef-6ccc558db511",
+      "type": "SELL", "symbol": "DIS", "shares": 9.6348,
+      "reason": "Price crossed above BB mid", "time": "2026-04-17T11:17:06", "notifiedAt": "2026-04-17T16:00:00Z"
+    },
+    {
+      "orderId": "b8841ea1-0d88-42d4-99cc-434f75523af1",
+      "type": "SELL", "symbol": "JPM", "shares": 3.2104,
+      "reason": "Price crossed above BB mid", "time": "2026-04-17T11:17:06", "notifiedAt": "2026-04-17T16:00:00Z"
+    },
+    {
+      "orderId": "d120418b-3704-49f7-b6c0-846cd7fcb7cc",
+      "type": "SELL", "symbol": "HAL", "shares": 26.2123,
+      "reason": "Price crossed above BB mid", "time": "2026-04-17T11:48:12", "notifiedAt": "2026-04-17T16:00:00Z"
+    },
+    {
+      "orderId": "b5be3aa5-c5f6-4b1b-afe5-65ac023c6a9c",
+      "type": "BUY", "symbol": "NKE", "shares": 21.725, "price": 46.03,
+      "time": "2026-04-17T11:48:30", "notifiedAt": "2026-04-17T16:00:00Z"
+    },
+    {
+      "orderId": "6a0ea7c0-8ab5-4777-9c3a-4a139f551cd8",
+      "type": "BUY", "symbol": "TGT", "shares": 8.0645, "price": 124.00,
+      "time": "2026-04-17T11:48:32", "notifiedAt": "2026-04-17T16:00:00Z"
+    },
+    {
+      "orderId": "1007e87a-7d04-43fd-9615-372b2eae3bc6",
+      "type": "BUY", "symbol": "AMGN", "shares": 2.8532, "price": 350.48,
+      "time": "2026-04-17T11:48:34", "notifiedAt": "2026-04-17T16:00:00Z"
+    },
+    {
+      "orderId": "5c0fa31c-9051-497c-8022-b223342ddf61",
+      "type": "BUY", "symbol": "JPM", "shares": 3.2104, "price": 311.49,
+      "time": "2026-04-17T11:48:44", "notifiedAt": "2026-04-17T16:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "cf7e0482-85b9-4356-93be-b8e567d65924", "type": "SELL", "symbol": "GILD", "shares": 7.1073, "time": "2026-04-17T12:19:30", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "1f0a105e-61c0-416b-93d0-b6e97e923050", "type": "SELL", "symbol": "INTC", "shares": 14.5603, "time": "2026-04-17T12:19:33", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "fe1f23fe-b0c3-470b-9d5c-c409078a1be1", "type": "SELL", "symbol": "JPM", "shares": 3.2104, "time": "2026-04-17T12:19:34", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "d9b0c6be-13d6-4c74-afcb-97803c937d21", "type": "SELL", "symbol": "NKE", "shares": 21.725, "time": "2026-04-17T12:19:36", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "3a1da99d-a9ac-4e82-8dd3-0cf4dea09a43", "type": "SELL", "symbol": "TGT", "shares": 8.0645, "time": "2026-04-17T12:19:36", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "3572ea69-eeeb-4201-8f59-c4bd4043393d", "type": "BUY", "symbol": "NVDA", "shares": 4.9841, "price": 201.04, "time": "2026-04-17T12:20:02", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "a798bfaa-119a-4768-9cb2-67ceb31d8d1d", "type": "BUY", "symbol": "TGT", "shares": 8.0814, "price": 123.99, "time": "2026-04-17T12:20:09", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "3411215c-45a4-45f4-8a2f-404acd6d3460", "type": "BUY", "symbol": "GS", "shares": 1.0971, "price": 913.32, "time": "2026-04-17T12:20:46", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "3099baf3-e15d-45f1-bfbf-df45911da355", "type": "BUY", "symbol": "CVS", "shares": 12.987, "price": 77.15, "time": "2026-04-17T12:21:33", "notifiedAt": "2026-04-17T16:30:00Z"
+    },
+    {
+      "orderId": "aa19c8e1-d85b-4024-accd-c0c1064ad50d", "type": "BUY", "symbol": "AMGN", "shares": 2.849, "price": 351.70, "time": "2026-04-17T12:22:06", "notifiedAt": "2026-04-17T16:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "54988539-11a9-4aae-b15c-62de3e27b2b6", "type": "BUY", "symbol": "INTC", "shares": 14.5603, "price": 68.68, "time": "2026-04-17T11:48:24", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "a5985324-8d44-4719-957a-23028e8e207f", "type": "BUY", "symbol": "AMD", "shares": 3.6147, "price": 276.65, "time": "2026-04-17T11:48:27", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "758aee27-3f81-4c2b-8b72-94b82090eea0", "type": "SELL", "symbol": "AMD", "shares": 3.6147, "time": "2026-04-17T12:19:27", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "6a3933e9-6946-44df-ba84-72148cdd3ee9", "type": "SELL", "symbol": "AMGN", "shares": 2.8532, "time": "2026-04-17T12:19:29", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "ab68e4e9-0343-4123-9bda-a82e926a0487", "type": "BUY", "symbol": "QCOM", "shares": 7.3319, "price": 136.66, "time": "2026-04-17T12:19:51", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "75ee35a2-8c65-48ea-b3cb-ff4e5a09fac7", "type": "BUY", "symbol": "NKE", "shares": 21.6123, "price": 46.36, "time": "2026-04-17T12:19:56", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "6d443212-0eeb-498b-8840-398b1ab88490", "type": "SELL", "symbol": "NKE", "shares": 21.6123, "time": "2026-04-17T12:50:11", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "3ba9a32b-95f5-480a-b94d-64fde8bbf114", "type": "SELL", "symbol": "NVDA", "shares": 4.9841, "time": "2026-04-17T12:50:13", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "5af7fd53-e59a-4f34-8c3c-b44f08634600", "type": "SELL", "symbol": "QCOM", "shares": 7.3319, "time": "2026-04-17T12:50:18", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "466de905-d1fd-4e60-b9c2-e57243386af4", "type": "BUY", "symbol": "TGT", "shares": 8.0814, "price": 123.99, "time": "2026-04-17T12:50:34", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "c25aef07-e367-4bb7-a02d-f7fd09cf40e3", "type": "BUY", "symbol": "GS", "shares": 1.0971, "price": 913.32, "time": "2026-04-17T12:51:14", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "1fa2c8cb-d2d2-4576-b2eb-f47a3c9d7dc2", "type": "BUY", "symbol": "CVS", "shares": 12.987, "price": 77.15, "time": "2026-04-17T12:51:56", "notifiedAt": "2026-04-17T17:00:00Z"
+    },
+    {
+      "orderId": "185d9484-8e88-4f55-80d1-f13e6c211645", "type": "BUY", "symbol": "AMGN", "shares": 2.849, "price": 351.70, "time": "2026-04-17T12:52:43", "notifiedAt": "2026-04-17T17:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "cfce1d1c-f56d-4045-96e1-a6aa367097ec", "type": "BUY", "symbol": "AMD", "shares": 3.6142, "price": 277.24, "time": "2026-04-17T13:24:27", "notifiedAt": "2026-04-17T17:30:00Z"
+    },
+    {
+      "orderId": "d0acdcf3-f493-43f3-ac14-19cbe2fc8fa5", "type": "BUY", "symbol": "QCOM", "shares": 7.3844, "price": 135.69, "time": "2026-04-17T13:25:00", "notifiedAt": "2026-04-17T17:30:00Z"
+    },
+    {
+      "orderId": "7117b0d4-ccbf-488e-adfc-bfb35c564a53", "type": "BUY", "symbol": "MS", "shares": 5.2818, "price": 189.71, "time": "2026-04-17T13:25:54", "notifiedAt": "2026-04-17T17:30:00Z"
+    },
+    {
+      "orderId": "b2288433-2330-44f0-8e87-f587de93962a", "type": "BUY", "symbol": "NKE", "shares": 21.6967, "price": 46.18, "time": "2026-04-17T13:25:46", "notifiedAt": "2026-04-17T17:30:00Z"
+    },
+    {
+      "orderId": "d6fc14ce-8f3c-43a7-a2fd-35b762c39cc7", "type": "BUY", "symbol": "C", "shares": 7.5858, "price": 132.09, "time": "2026-04-17T13:26:24", "notifiedAt": "2026-04-17T17:30:00Z"
+    },
+    {
+      "orderId": "56ba153c-678e-4cf7-a0fc-a9159a093b4f", "type": "BUY", "symbol": "TGT", "shares": 8.0357, "price": 124.69, "time": "2026-04-17T13:26:57", "notifiedAt": "2026-04-17T17:30:00Z"
+    },
+    {
+      "orderId": "68eb1e56-2d26-4c8b-bec7-80443188cd65", "type": "BUY", "symbol": "CVS", "shares": 13.0651, "price": 76.69, "time": "2026-04-17T13:27:31", "notifiedAt": "2026-04-17T17:30:00Z"
+    },
+    {
+      "orderId": "cbc4a5d1-f05f-4d64-b883-220288fa8c4a", "type": "BUY", "symbol": "AMGN", "shares": 2.8377, "price": 353.10, "time": "2026-04-17T13:28:03", "notifiedAt": "2026-04-17T17:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "dd9774d9-be2d-4415-9576-d42cd7b10d75", "type": "SELL", "symbol": "NKE", "shares": 21.6967, "time": "2026-04-17T13:59:31", "notifiedAt": "2026-04-17T18:00:00Z"
+    },
+    {
+      "orderId": "cd34ded0-cc04-432c-b595-5eeb8e6d755a", "type": "BUY", "symbol": "AMD", "shares": 3.6142, "price": 277.24, "time": "2026-04-17T13:59:50", "notifiedAt": "2026-04-17T18:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "5466da13-bf32-40c7-b79d-f7631c404117", "type": "BUY", "symbol": "QCOM", "shares": 7.3844, "price": 135.69, "time": "2026-04-17T14:00:34", "notifiedAt": "2026-04-17T18:30:00Z"
+    },
+    {
+      "orderId": "d6c7fb96-7e16-4c90-9a5a-2474c016f157", "type": "BUY", "symbol": "MS", "shares": 5.2818, "price": 189.71, "time": "2026-04-17T14:01:15", "notifiedAt": "2026-04-17T18:30:00Z"
+    },
+    {
+      "orderId": "f7a89cab-94b6-4770-aaf3-50aa3b189f11", "type": "BUY", "symbol": "C", "shares": 7.5858, "price": 132.09, "time": "2026-04-17T14:01:54", "notifiedAt": "2026-04-17T18:30:00Z"
+    },
+    {
+      "orderId": "4021133f-2231-4da8-9af9-8c7370de7fce", "type": "BUY", "symbol": "TGT", "shares": 8.0357, "price": 124.69, "time": "2026-04-17T14:02:53", "notifiedAt": "2026-04-17T18:30:00Z"
+    },
+    {
+      "orderId": "61d51c14-87f0-4a2d-9927-6e7c21050ad4", "type": "BUY", "symbol": "CVS", "shares": 13.0651, "price": 76.69, "time": "2026-04-17T14:03:35", "notifiedAt": "2026-04-17T18:30:00Z"
+    },
+    {
+      "orderId": "d63024ad-d7b7-4b6f-98a7-5bdfcbef898f", "type": "BUY", "symbol": "AMGN", "shares": 2.8377, "price": 353.10, "time": "2026-04-17T14:04:18", "notifiedAt": "2026-04-17T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "282d168a-c7bc-459d-83b7-1a8a22ecf532", "type": "BUY", "symbol": "USB", "shares": 17.6554, "price": 56.75, "time": "2026-04-17T14:35:54", "notifiedAt": "2026-04-17T19:00:00Z"
+    },
+    {
+      "orderId": "7b88ab29-64f8-410a-aa1a-63da743d3b8a", "type": "BUY", "symbol": "QCOM", "shares": 7.3354, "price": 136.60, "time": "2026-04-17T14:36:25", "notifiedAt": "2026-04-17T19:00:00Z"
+    },
+    {
+      "orderId": "e788acbe-b2ef-4759-ae67-4cb0ac74aedb", "type": "BUY", "symbol": "BLK", "shares": 0.9437, "price": 1061.74, "time": "2026-04-17T14:36:30", "notifiedAt": "2026-04-17T19:00:00Z"
+    },
+    {
+      "orderId": "314e9f16-7cec-4d3c-b93b-faf3d7bfc131", "type": "BUY", "symbol": "NKE", "shares": 21.6732, "price": 46.23, "time": "2026-04-17T14:36:36", "notifiedAt": "2026-04-17T19:00:00Z"
+    },
+    {
+      "orderId": "6ac30515-00b2-4cc9-a519-01f97aace4d9", "type": "BUY", "symbol": "NVDA", "shares": 4.993, "price": 200.68, "time": "2026-04-17T14:36:41", "notifiedAt": "2026-04-17T19:00:00Z"
+    },
+    {
+      "orderId": "7c092f2c-ec2d-4476-9815-c03011ee2664", "type": "BUY", "symbol": "CVS", "shares": 13.0191, "price": 76.96, "time": "2026-04-17T14:37:12", "notifiedAt": "2026-04-17T19:00:00Z"
+    },
+    {
+      "orderId": "16611e96-45dc-48b0-8e94-b6ccb56b0d94", "type": "BUY", "symbol": "AMGN", "shares": 2.8321, "price": 353.81, "time": "2026-04-17T14:37:42", "notifiedAt": "2026-04-17T19:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "b31dd896-4886-4f37-93ae-a4380ea2baed", "type": "SELL", "symbol": "QCOM", "shares": 7.3354, "time": "2026-04-20T10:51:00", "notifiedAt": "2026-04-20T15:00:00Z"
+    },
+    {
+      "orderId": "54e52fb1-d111-4c30-b878-790c8260c2b6", "type": "BUY", "symbol": "INTC", "shares": 14.7493, "price": 67.94, "time": "2026-04-20T10:51:51", "notifiedAt": "2026-04-20T15:00:00Z"
+    },
+    {
+      "orderId": "a9544edd-a123-4d2b-a6f8-81128bd96680", "type": "BUY", "symbol": "USB", "shares": 17.6429, "price": 56.79, "time": "2026-04-20T10:52:00", "notifiedAt": "2026-04-20T15:00:00Z"
+    },
+    {
+      "orderId": "df6681a2-c6fb-497a-8017-40555e92ab97", "type": "BUY", "symbol": "SLB", "shares": 18.8466, "price": 53.17, "time": "2026-04-20T10:52:47", "notifiedAt": "2026-04-20T15:00:00Z"
+    },
+    {
+      "orderId": "6979c370-a7ea-48d4-8278-6470a8f779b8", "type": "BUY", "symbol": "LOW", "shares": 4.0324, "price": 248.49, "time": "2026-04-20T10:53:00", "notifiedAt": "2026-04-20T15:00:00Z"
+    },
+    {
+      "orderId": "c28eb51b-8ad6-4a1a-be9a-513e8518347e", "type": "BUY", "symbol": "CVS", "shares": 12.87, "price": 77.86, "time": "2026-04-20T10:53:42", "notifiedAt": "2026-04-20T15:00:00Z"
+    },
+    {
+      "orderId": "39f4342c-f253-4b35-961e-d98eb2dcbeac", "type": "BUY", "symbol": "UNH", "shares": 3.0998, "price": 323.25, "time": "2026-04-20T10:53:51", "notifiedAt": "2026-04-20T15:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "dbbbda14-7a11-43fb-b542-2328771faaed", "type": "SELL", "symbol": "CVS", "shares": 12.87, "time": "2026-04-20T11:21:13", "notifiedAt": "2026-04-20T15:30:00Z"
+    },
+    {
+      "orderId": "ce3b7196-ff8d-4f8f-8bb9-0ac249662660", "type": "SELL", "symbol": "SLB", "shares": 18.8466, "time": "2026-04-20T11:21:14", "notifiedAt": "2026-04-20T15:30:00Z"
+    },
+    {
+      "orderId": "5f1541ea-a072-4186-8ecb-55132a482945", "type": "SELL", "symbol": "UNH", "shares": 3.0998, "time": "2026-04-20T11:21:15", "notifiedAt": "2026-04-20T15:30:00Z"
+    },
+    {
+      "orderId": "8719166d-565c-48b4-ad3a-c2a756655137", "type": "BUY", "symbol": "AMD", "shares": 3.6212, "price": 276.70, "time": "2026-04-20T11:21:20", "notifiedAt": "2026-04-20T15:30:00Z"
+    },
+    {
+      "orderId": "ab981dc4-dd52-4bc4-8949-7cb2c3360c77", "type": "BUY", "symbol": "USB", "shares": 17.6367, "price": 56.81, "time": "2026-04-20T11:21:25", "notifiedAt": "2026-04-20T15:30:00Z"
+    },
+    {
+      "orderId": "b8408b67-2447-44f9-a5d4-4f6da05f4d46", "type": "BUY", "symbol": "LOW", "shares": 4.0324, "price": 248.49, "time": "2026-04-20T11:21:57", "notifiedAt": "2026-04-20T15:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "b4eee7cd-b170-455b-ba4c-0028223bd59e", "type": "BUY", "symbol": "SLB", "shares": 18.9036, "price": 53.01, "time": "2026-04-20T11:53:39", "notifiedAt": "2026-04-20T16:00:00Z"
+    },
+    {
+      "orderId": "8786c030-e612-407e-90a3-1e9818f484ac", "type": "BUY", "symbol": "USB", "shares": 17.6367, "price": 56.81, "time": "2026-04-20T11:53:45", "notifiedAt": "2026-04-20T16:00:00Z"
+    },
+    {
+      "orderId": "f4ad9fd0-50d6-4c57-989d-193e565e076e", "type": "BUY", "symbol": "LOW", "shares": 4.0324, "price": 248.49, "time": "2026-04-20T11:54:18", "notifiedAt": "2026-04-20T16:00:00Z"
+    },
+    {
+      "orderId": "6def0a16-defa-4ca5-a42e-e4b4f9d9c03d", "type": "BUY", "symbol": "CVS", "shares": 12.9651, "price": 77.28, "time": "2026-04-20T11:54:50", "notifiedAt": "2026-04-20T16:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "f8576ea4-570c-4d90-8855-7ebc3a38a08e", "type": "SELL", "symbol": "AMD", "shares": 3.6212, "time": "2026-04-20T12:25:45", "notifiedAt": "2026-04-20T16:30:00Z"
+    },
+    {
+      "orderId": "8898a5c4-fa1c-4b77-ae71-03936c05d835", "type": "SELL", "symbol": "SLB", "shares": 18.9036, "time": "2026-04-20T12:25:46", "notifiedAt": "2026-04-20T16:30:00Z"
+    },
+    {
+      "orderId": "641eb6ee-3475-4e69-9d6c-8539670f5b24", "type": "BUY", "symbol": "LOW", "shares": 3.9877, "price": 251.27, "time": "2026-04-20T12:25:51", "notifiedAt": "2026-04-20T16:30:00Z"
+    },
+    {
+      "orderId": "1ecd0feb-8234-42cd-a94b-b146f2482503", "type": "BUY", "symbol": "USB", "shares": 17.6367, "price": 56.81, "time": "2026-04-20T12:26:24", "notifiedAt": "2026-04-20T16:30:00Z"
+    },
+    {
+      "orderId": "5d061dbd-34f2-40d4-a925-94e90c3e7425", "type": "BUY", "symbol": "BMY", "shares": 16.6417, "price": 60.21, "time": "2026-04-20T12:26:57", "notifiedAt": "2026-04-20T16:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "3a58d47f-0d32-4198-aac5-79528bcebad6", "type": "SELL", "symbol": "BMY", "shares": 16.6417, "time": "2026-04-20T12:57:56", "notifiedAt": "2026-04-20T17:00:00Z"
+    },
+    {
+      "orderId": "71429d15-22fd-4b82-9ce2-10cb15220899", "type": "BUY", "symbol": "AMD", "shares": 3.5812, "price": 279.79, "time": "2026-04-20T12:58:05", "notifiedAt": "2026-04-20T17:00:00Z"
+    },
+    {
+      "orderId": "9cf86082-2421-42d2-bcc3-4ceb80b1177d", "type": "BUY", "symbol": "LOW", "shares": 3.9877, "price": 251.27, "time": "2026-04-20T12:58:10", "notifiedAt": "2026-04-20T17:00:00Z"
+    },
+    {
+      "orderId": "f7293492-1837-4dc8-86d9-c110ac0a28a9", "type": "BUY", "symbol": "USB", "shares": 17.6367, "price": 56.81, "time": "2026-04-20T12:58:43", "notifiedAt": "2026-04-20T17:00:00Z"
+    },
+    {
+      "orderId": "4714a884-ae92-4ece-9b08-16c156261d3b", "type": "BUY", "symbol": "SLB", "shares": 18.9143, "price": 52.98, "time": "2026-04-20T12:59:15", "notifiedAt": "2026-04-20T17:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "dd02a1db-fb2e-4ffd-96ad-0dcc9cb0ca15", "type": "SELL", "symbol": "AMD", "shares": 3.5812, "time": "2026-04-20T13:30:14", "notifiedAt": "2026-04-20T18:00:00Z"
+    },
+    {
+      "orderId": "47a10603-3d96-4c04-999e-cb44e2b467c9", "type": "SELL", "symbol": "BLK", "shares": 0.9437, "time": "2026-04-20T13:30:15", "notifiedAt": "2026-04-20T18:00:00Z"
+    },
+    {
+      "orderId": "a43c0afa-4803-4b7f-89e1-fa4775f2fe34", "type": "SELL", "symbol": "SLB", "shares": 18.9143, "time": "2026-04-20T13:30:16", "notifiedAt": "2026-04-20T18:00:00Z"
+    },
+    {
+      "orderId": "45d25408-f061-4cb8-b653-91edfb3feaa3", "type": "BUY", "symbol": "LOW", "shares": 4.002, "price": 250.37, "time": "2026-04-20T13:30:28", "notifiedAt": "2026-04-20T18:00:00Z"
+    },
+    {
+      "orderId": "73ef2eaf-dc4c-40aa-81b2-868fa427df58", "type": "BUY", "symbol": "USB", "shares": 17.4764, "price": 57.33, "time": "2026-04-20T13:31:01", "notifiedAt": "2026-04-20T18:00:00Z"
+    },
+    {
+      "orderId": "77dc8eca-00ef-4980-8016-32332de7bf85", "type": "BUY", "symbol": "BMY", "shares": 16.8209, "price": 59.57, "time": "2026-04-20T13:31:07", "notifiedAt": "2026-04-20T18:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "ddf72a90-4702-41f6-8854-2d67108e396d", "type": "SELL", "symbol": "NKE", "shares": 21.6732, "time": "2026-04-20T14:02:11", "notifiedAt": "2026-04-20T18:30:00Z"
+    },
+    {
+      "orderId": "d7ec10b2-3e59-4b21-a39b-e6d66534fc19", "type": "SELL", "symbol": "USB", "shares": 17.4764, "time": "2026-04-20T14:02:12", "notifiedAt": "2026-04-20T18:30:00Z"
+    },
+    {
+      "orderId": "907ef99b-c7d9-4c7f-96cb-b9dd003aab3b", "type": "BUY", "symbol": "AMD", "shares": 3.6452, "price": 274.88, "time": "2026-04-20T14:02:28", "notifiedAt": "2026-04-20T18:30:00Z"
+    },
+    {
+      "orderId": "cd3fdd4b-b613-41bf-8f46-befe266cf01d", "type": "BUY", "symbol": "SLB", "shares": 18.8715, "price": 53.10, "time": "2026-04-20T14:02:33", "notifiedAt": "2026-04-20T18:30:00Z"
+    },
+    {
+      "orderId": "da8b16f3-c676-4166-bafa-56802060f670", "type": "BUY", "symbol": "LOW", "shares": 3.9888, "price": 251.20, "time": "2026-04-20T14:02:39", "notifiedAt": "2026-04-20T18:30:00Z"
+    },
+    {
+      "orderId": "96d79cf4-6d49-4f5e-a919-fac8b06a95da", "type": "BUY", "symbol": "AXP", "shares": 3.0211, "price": 331.66, "time": "2026-04-20T14:03:10", "notifiedAt": "2026-04-20T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "56436856-bab5-41d2-9c58-8e6a274543bd", "type": "SELL", "symbol": "SLB", "shares": 18.8715, "time": "2026-04-20T14:33:17", "notifiedAt": "2026-04-20T19:00:00Z"
+    },
+    {
+      "orderId": "961399cd-7391-4754-98a0-34f5cbb6e03f", "type": "BUY", "symbol": "LOW", "shares": 3.9888, "price": 251.20, "time": "2026-04-20T14:33:23", "notifiedAt": "2026-04-20T19:00:00Z"
+    },
+    {
+      "orderId": "70d51ddd-ec9b-4e38-92ca-ca69ad1336f1", "type": "BUY", "symbol": "USB", "shares": 17.4231, "price": 57.51, "time": "2026-04-20T14:33:54", "notifiedAt": "2026-04-20T19:00:00Z"
+    },
+    {
+      "orderId": "b298b39f-68b3-4da5-b118-a5a086c5cc50", "type": "BUY", "symbol": "HD", "shares": 2.8883, "price": 346.91, "time": "2026-04-20T14:33:59", "notifiedAt": "2026-04-20T19:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "3b64c626-2ecb-45c2-ae96-3823921f4904", "type": "SELL", "symbol": "USB", "shares": 17.4231, "time": "2026-04-20T15:04:40", "notifiedAt": "2026-04-20T19:30:00Z"
+    },
+    {
+      "orderId": "e54eac23-13bc-4431-ae61-11d19b24a601", "type": "BUY", "symbol": "SLB", "shares": 18.9538, "price": 52.87, "time": "2026-04-20T15:05:08", "notifiedAt": "2026-04-20T19:30:00Z"
+    },
+    {
+      "orderId": "f2636307-4598-4f16-911a-356c07af15d3", "type": "BUY", "symbol": "LOW", "shares": 3.9735, "price": 252.17, "time": "2026-04-20T15:05:17", "notifiedAt": "2026-04-20T19:30:00Z"
+    },
+    {
+      "orderId": "3b136bb2-6c61-42d1-89d5-2003fd5cfc81", "type": "BUY", "symbol": "SBUX", "shares": 10.0371, "price": 99.83, "time": "2026-04-20T15:05:54", "notifiedAt": "2026-04-20T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "95c85913-c28d-44c8-a2c6-6f5a54bfcb55", "type": "SELL", "symbol": "SBUX", "shares": 10.0371, "time": "2026-04-20T15:36:12", "notifiedAt": "2026-04-21T13:00:00Z"
+    },
+    {
+      "orderId": "a63e2e69-e88a-4c27-95f3-693de4cf4afd", "type": "SELL", "symbol": "SLB", "shares": 18.9538, "time": "2026-04-20T15:36:13", "notifiedAt": "2026-04-21T13:00:00Z"
+    },
+    {
+      "orderId": "35528c8d-d909-46b9-abb5-ec66d824e6f4", "type": "BUY", "symbol": "MS", "shares": 5.2598, "price": 190.50, "time": "2026-04-20T15:36:42", "notifiedAt": "2026-04-21T13:00:00Z"
+    },
+    {
+      "orderId": "25578ef6-8aa8-485b-8925-bc4a1ee70911", "type": "BUY", "symbol": "LOW", "shares": 3.9735, "price": 252.17, "time": "2026-04-20T15:37:19", "notifiedAt": "2026-04-21T13:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "5eaac47b-4270-464d-8bc5-95f071896e19", "type": "SELL", "symbol": "AMD", "shares": 3.6452, "time": "2026-04-21T09:38:53", "notifiedAt": "2026-04-21T14:00:00Z"
+    },
+    {
+      "orderId": "e6ab4b4c-0cfc-4e4b-af72-b241eaa168e8", "type": "SELL", "symbol": "AXP", "shares": 3.0211, "time": "2026-04-21T09:38:56", "notifiedAt": "2026-04-21T14:00:00Z"
+    },
+    {
+      "orderId": "95ac5a52-899e-45a0-8802-d7da71d07c22", "type": "SELL", "symbol": "CVS", "shares": 12.9651, "time": "2026-04-21T09:38:58", "notifiedAt": "2026-04-21T14:00:00Z"
+    },
+    {
+      "orderId": "d8f08d5b-53d1-4a2d-a23f-1785c2f85096", "type": "BUY", "symbol": "LOW", "shares": 3.937, "price": 254.51, "time": "2026-04-21T09:39:08", "notifiedAt": "2026-04-21T14:00:00Z"
+    },
+    {
+      "orderId": "739d69a6-0ab0-49d7-909a-a0e965d9cf01", "type": "BUY", "symbol": "MS", "shares": 5.2383, "price": 191.28, "time": "2026-04-21T09:39:54", "notifiedAt": "2026-04-21T14:00:00Z"
+    },
+    {
+      "orderId": "80850391-3988-4719-af43-9758d1706868", "type": "BUY", "symbol": "HD", "shares": 2.8481, "price": 351.81, "time": "2026-04-21T09:40:07", "notifiedAt": "2026-04-21T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "44e86f82-2e4c-42a6-935a-bcbdea871a9f", "type": "SELL", "symbol": "HD", "shares": 2.8481, "time": "2026-04-21T10:10:39", "notifiedAt": "2026-04-21T14:30:00Z"
+    },
+    {
+      "orderId": "63354972-4333-470e-8ca4-0c3d176e97a1", "type": "SELL", "symbol": "INTC", "shares": 14.7493, "time": "2026-04-21T10:10:41", "notifiedAt": "2026-04-21T14:30:00Z"
+    },
+    {
+      "orderId": "95bfd00b-66dd-44c6-8c25-e58c81fc5766", "type": "SELL", "symbol": "MS", "shares": 5.2383, "time": "2026-04-21T10:10:43", "notifiedAt": "2026-04-21T14:30:00Z"
+    },
+    {
+      "orderId": "1ee843f0-aba7-4a0f-9ef1-8d8c4a59c25c", "type": "BUY", "symbol": "AMD", "shares": 3.6083, "price": 277.69, "time": "2026-04-21T10:10:52", "notifiedAt": "2026-04-21T14:30:00Z"
+    },
+    {
+      "orderId": "74fdb745-3de0-4382-b82e-6d08855839a0", "type": "BUY", "symbol": "LOW", "shares": 3.9314, "price": 254.87, "time": "2026-04-21T10:11:38", "notifiedAt": "2026-04-21T14:30:00Z"
+    },
+    {
+      "orderId": "18030cad-fc7e-4541-9fc5-6eaac5f78b79", "type": "BUY", "symbol": "USB", "shares": 17.5408, "price": 57.12, "time": "2026-04-21T10:12:18", "notifiedAt": "2026-04-21T14:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "e245dc4a-b2ca-4b62-9fbc-3f161762bf85", "type": "BUY", "symbol": "AMD", "shares": 3.6083, "price": 277.69, "time": "2026-04-21T10:43:28", "notifiedAt": "2026-04-21T15:00:00Z"
+    },
+    {
+      "orderId": "1214a207-8d7d-4285-b602-993a228c5db3", "type": "BUY", "symbol": "AMZN", "shares": 3.918, "price": 255.74, "time": "2026-04-21T10:44:16", "notifiedAt": "2026-04-21T15:00:00Z"
+    },
+    {
+      "orderId": "2ea9b82a-fc36-4ee3-93ca-ddf59381009f", "type": "BUY", "symbol": "LOW", "shares": 3.9314, "price": 254.87, "time": "2026-04-21T10:44:29", "notifiedAt": "2026-04-21T15:00:00Z"
+    },
+    {
+      "orderId": "9bb619ad-e910-4cd4-9643-37e993f24bab", "type": "BUY", "symbol": "MS", "shares": 5.2219, "price": 191.88, "time": "2026-04-21T10:45:14", "notifiedAt": "2026-04-21T15:00:00Z"
+    },
+    {
+      "orderId": "cd5ff95f-d764-4eff-bee2-4473d85d8c0b", "type": "BUY", "symbol": "USB", "shares": 17.5408, "price": 57.12, "time": "2026-04-21T10:45:24", "notifiedAt": "2026-04-21T15:00:00Z"
+    },
+    {
+      "orderId": "973dc070-68e6-4b1f-8cd0-45380d9f86a0", "type": "BUY", "symbol": "WMT", "shares": 7.7973, "price": 128.51, "time": "2026-04-21T10:46:10", "notifiedAt": "2026-04-21T15:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "a185f188-6c3e-40bb-8dbf-456b985d981d", "type": "SELL", "symbol": "AMZN", "shares": 3.918, "time": "2026-04-21T11:16:48", "notifiedAt": "2026-04-21T15:30:00Z"
+    },
+    {
+      "orderId": "a6e6ccf4-92e4-41cf-a35d-5b17a2fc4844", "type": "SELL", "symbol": "MS", "shares": 5.2219, "time": "2026-04-21T11:16:49", "notifiedAt": "2026-04-21T15:30:00Z"
+    },
+    {
+      "orderId": "2420ce07-c269-4e8e-af52-952df8642fd4", "type": "SELL", "symbol": "WMT", "shares": 7.7973, "time": "2026-04-21T11:16:49", "notifiedAt": "2026-04-21T15:30:00Z"
+    },
+    {
+      "orderId": "f5b00532-66f6-4031-844f-2dc04dc53b69", "type": "BUY", "symbol": "AMD", "shares": 3.6052, "price": 277.93, "time": "2026-04-21T11:16:56", "notifiedAt": "2026-04-21T15:30:00Z"
+    },
+    {
+      "orderId": "f1be7cd2-ed2e-4e07-a9cd-af4bd08c677f", "type": "BUY", "symbol": "LOW", "shares": 3.9314, "price": 254.87, "time": "2026-04-21T11:17:29", "notifiedAt": "2026-04-21T15:30:00Z"
+    },
+    {
+      "orderId": "469986ca-b942-4b8c-80b4-06ccc4a323a3", "type": "BUY", "symbol": "USB", "shares": 17.5408, "price": 57.12, "time": "2026-04-21T11:17:35", "notifiedAt": "2026-04-21T15:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "487a6305-59b4-4b86-bbc5-a06aa707a879", "type": "SELL", "symbol": "LOW", "shares": 3.9314, "time": "2026-04-21T11:48:17", "notifiedAt": "2026-04-21T16:00:00Z"
+    },
+    {
+      "orderId": "537ba673-9ab2-4d9c-ba76-37db4fadc757", "type": "BUY", "symbol": "AMD", "shares": 3.6052, "price": 277.93, "time": "2026-04-21T11:48:25", "notifiedAt": "2026-04-21T16:00:00Z"
+    },
+    {
+      "orderId": "e33dfa49-2b55-4d4c-aa85-f78d7a9a5d78", "type": "BUY", "symbol": "AMZN", "shares": 3.9125, "price": 256.10, "time": "2026-04-21T11:48:56", "notifiedAt": "2026-04-21T16:00:00Z"
+    },
+    {
+      "orderId": "b39ca878-7483-49b3-8a08-13e4ab674625", "type": "BUY", "symbol": "MS", "shares": 5.2208, "price": 191.92, "time": "2026-04-21T11:49:03", "notifiedAt": "2026-04-21T16:00:00Z"
+    },
+    {
+      "orderId": "b5c8fa7e-991b-4d35-82f3-49066a270421", "type": "BUY", "symbol": "WMT", "shares": 7.8101, "price": 128.30, "time": "2026-04-21T11:49:09", "notifiedAt": "2026-04-21T16:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "f8ab9683-34ac-4835-8b07-4705fc4f8c29", "type": "SELL", "symbol": "AMZN", "shares": 3.9125, "time": "2026-04-21T12:20:17", "notifiedAt": "2026-04-21T16:30:00Z"
+    },
+    {
+      "orderId": "eaac9a21-e0ac-45dd-b911-a8eeecbb8efc", "type": "SELL", "symbol": "MS", "shares": 5.2208, "time": "2026-04-21T12:20:18", "notifiedAt": "2026-04-21T16:30:00Z"
+    },
+    {
+      "orderId": "964a355a-6f53-4079-b589-b62a6597a9ee", "type": "SELL", "symbol": "USB", "shares": 17.5408, "time": "2026-04-21T12:20:19", "notifiedAt": "2026-04-21T16:30:00Z"
+    },
+    {
+      "orderId": "a6f80e75-c0f2-46cf-a7bf-8420040f0932", "type": "BUY", "symbol": "CVS", "shares": 12.6904, "price": 78.96, "time": "2026-04-21T12:21:07", "notifiedAt": "2026-04-21T16:30:00Z"
+    },
+    {
+      "orderId": "dc64cb44-d0aa-4dd3-b978-7abddfcec89f", "type": "BUY", "symbol": "AMD", "shares": 3.6075, "price": 277.75, "time": "2026-04-21T12:21:13", "notifiedAt": "2026-04-21T16:30:00Z"
+    },
+    {
+      "orderId": "e75551d7-4a3e-4dc1-85fd-cf4c2d3a6521", "type": "BUY", "symbol": "LOW", "shares": 3.9193, "price": 255.66, "time": "2026-04-21T12:21:44", "notifiedAt": "2026-04-21T16:30:00Z"
+    },
+    {
+      "orderId": "582ee1b6-0046-4b53-9a0b-977f74fbdc9a", "type": "BUY", "symbol": "WMT", "shares": 7.8181, "price": 128.16, "time": "2026-04-21T12:21:50", "notifiedAt": "2026-04-21T16:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "35ff672e-eb2c-4a28-8a99-fe06b547213e", "type": "SELL", "symbol": "CVS", "shares": 12.6904, "time": "2026-04-21T12:52:59", "notifiedAt": "2026-04-21T17:00:00Z"
+    },
+    {
+      "orderId": "68ff322f-7f35-4045-bf1f-fbd17f4927e3", "type": "SELL", "symbol": "LOW", "shares": 3.9193, "time": "2026-04-21T12:53:02", "notifiedAt": "2026-04-21T17:00:00Z"
+    },
+    {
+      "orderId": "aa7a391a-6dd3-447c-87e2-53e43e17bad9", "type": "BUY", "symbol": "AMD", "shares": 3.6075, "price": 277.75, "time": "2026-04-21T12:53:17", "notifiedAt": "2026-04-21T17:00:00Z"
+    },
+    {
+      "orderId": "300c59ec-e9d9-44dc-a01b-1179842e9677", "type": "BUY", "symbol": "AMZN", "shares": 3.9393, "price": 254.36, "time": "2026-04-21T12:54:00", "notifiedAt": "2026-04-21T17:00:00Z"
+    },
+    {
+      "orderId": "ec5e42f4-4956-4f89-903f-509da413c8b0", "type": "BUY", "symbol": "USB", "shares": 17.4795, "price": 57.32, "time": "2026-04-21T12:54:12", "notifiedAt": "2026-04-21T17:00:00Z"
+    },
+    {
+      "orderId": "38f1bfe0-80be-4c9c-9f84-11e186f8f144", "type": "BUY", "symbol": "MS", "shares": 5.2274, "price": 191.68, "time": "2026-04-21T12:54:20", "notifiedAt": "2026-04-21T17:00:00Z"
+    },
+    {
+      "orderId": "cc1f2b66-9498-44b1-94fb-b09063c7220a", "type": "BUY", "symbol": "WMT", "shares": 7.8181, "price": 128.16, "time": "2026-04-21T12:54:31", "notifiedAt": "2026-04-21T17:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "5dfd6fd0-c5c5-49f5-8a84-608c29237690", "type": "SELL", "symbol": "AMZN", "shares": 3.9393, "time": "2026-04-21T13:25:50", "notifiedAt": "2026-04-21T17:30:00Z"
+    },
+    {
+      "orderId": "e7e93b28-1bdb-4bc6-bb71-74a9ed4746c2", "type": "SELL", "symbol": "MS", "shares": 5.2274, "time": "2026-04-21T13:25:50", "notifiedAt": "2026-04-21T17:30:00Z"
+    },
+    {
+      "orderId": "a28bf710-a11f-46c6-93de-4d016835f5c5", "type": "SELL", "symbol": "USB", "shares": 17.4795, "time": "2026-04-21T13:25:51", "notifiedAt": "2026-04-21T17:30:00Z"
+    },
+    {
+      "orderId": "e7b1d61b-08da-4fa2-8fb9-db7ecc8e8627", "type": "BUY", "symbol": "HAL", "shares": 26.2123, "price": 38.23, "time": "2026-04-21T13:25:58", "notifiedAt": "2026-04-21T17:30:00Z"
+    },
+    {
+      "orderId": "345f7229-4ca2-4c4c-b21b-afb52bec86e0", "type": "BUY", "symbol": "CVS", "shares": 12.8858, "price": 77.76, "time": "2026-04-21T13:26:04", "notifiedAt": "2026-04-21T17:30:00Z"
+    },
+    {
+      "orderId": "1fca5a22-5606-4cea-92c0-31051b0b645c", "type": "BUY", "symbol": "SLB", "shares": 18.8679, "price": 53.11, "time": "2026-04-21T13:26:10", "notifiedAt": "2026-04-21T17:30:00Z"
+    },
+    {
+      "orderId": "b481c2a3-94c8-441f-895b-043acb62b28d", "type": "BUY", "symbol": "AMD", "shares": 3.5672, "price": 280.89, "time": "2026-04-21T13:26:16", "notifiedAt": "2026-04-21T17:30:00Z"
+    },
+    {
+      "orderId": "39ce9e28-6bb4-41b1-8274-91d9392262f9", "type": "BUY", "symbol": "NKE", "shares": 21.3151, "price": 47.01, "time": "2026-04-21T13:26:47", "notifiedAt": "2026-04-21T17:30:00Z"
+    },
+    {
+      "orderId": "dfec1fe9-0de4-4d91-9aa9-da703b0eae27", "type": "BUY", "symbol": "HD", "shares": 2.8409, "price": 352.70, "time": "2026-04-21T13:26:52", "notifiedAt": "2026-04-21T17:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "4c57ff8d-8087-47e3-8ae4-ec9c259b7131", "type": "SELL", "symbol": "CVS", "shares": 12.8858, "time": "2026-04-21T13:57:34", "notifiedAt": "2026-04-21T18:00:00Z"
+    },
+    {
+      "orderId": "f94bff9d-8a9e-4c5f-81cb-23def9f6d5ad", "type": "SELL", "symbol": "HAL", "shares": 26.2123, "time": "2026-04-21T13:57:35", "notifiedAt": "2026-04-21T18:00:00Z"
+    },
+    {
+      "orderId": "a1da7456-4f92-41f9-a7bd-e1c561b8e169", "type": "SELL", "symbol": "HD", "shares": 2.8409, "time": "2026-04-21T13:57:36", "notifiedAt": "2026-04-21T18:00:00Z"
+    },
+    {
+      "orderId": "256198e0-f27a-4627-8c51-687d0939187f", "type": "SELL", "symbol": "NKE", "shares": 21.3151, "time": "2026-04-21T13:57:36", "notifiedAt": "2026-04-21T18:00:00Z"
+    },
+    {
+      "orderId": "64afa644-e80d-4896-a9e5-436aeebaffa2", "type": "SELL", "symbol": "SLB", "shares": 18.8679, "time": "2026-04-21T13:57:37", "notifiedAt": "2026-04-21T18:00:00Z"
+    },
+    {
+      "orderId": "be54f794-4a62-419d-a06d-5ce1345805bb", "type": "BUY", "symbol": "AMD", "shares": 3.5672, "price": 280.89, "time": "2026-04-21T13:57:46", "notifiedAt": "2026-04-21T18:00:00Z"
+    },
+    {
+      "orderId": "34e182f3-509c-4a6e-8265-4f0053e37851", "type": "BUY", "symbol": "AMZN", "shares": 3.9432, "price": 254.11, "time": "2026-04-21T13:58:18", "notifiedAt": "2026-04-21T18:00:00Z"
+    },
+    {
+      "orderId": "6547f400-734d-4ab7-a4e5-29b26f3557d7", "type": "BUY", "symbol": "USB", "shares": 17.343, "price": 57.78, "time": "2026-04-21T13:58:23", "notifiedAt": "2026-04-21T18:00:00Z"
+    },
+    {
+      "orderId": "b25ad70c-7827-4008-8f22-34c075f11e36", "type": "BUY", "symbol": "BLK", "shares": 0.9422, "price": 1063.43, "time": "2026-04-21T13:58:30", "notifiedAt": "2026-04-21T18:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "137dda92-4cc9-48be-b84f-ca3fdc5dbcfc", "type": "SELL", "symbol": "AMZN", "shares": 3.9432, "time": "2026-04-21T14:29:12", "notifiedAt": "2026-04-21T18:30:00Z"
+    },
+    {
+      "orderId": "92352040-62d1-4359-90ae-d93179e279fc", "type": "SELL", "symbol": "BLK", "shares": 0.9422, "time": "2026-04-21T14:29:14", "notifiedAt": "2026-04-21T18:30:00Z"
+    },
+    {
+      "orderId": "ccf76bf7-1735-402a-91b2-ee0a59cc55aa", "type": "SELL", "symbol": "USB", "shares": 17.343, "time": "2026-04-21T14:29:15", "notifiedAt": "2026-04-21T18:30:00Z"
+    },
+    {
+      "orderId": "abf12cbd-57cb-4dcc-aa8c-ae0c53659efa", "type": "BUY", "symbol": "GILD", "shares": 7.5211, "price": 133.23, "time": "2026-04-21T14:29:22", "notifiedAt": "2026-04-21T18:30:00Z"
+    },
+    {
+      "orderId": "3ab9fc5b-25c2-4adb-bef8-60630a64f354", "type": "BUY", "symbol": "HAL", "shares": 26.1472, "price": 38.32, "time": "2026-04-21T14:29:29", "notifiedAt": "2026-04-21T18:30:00Z"
+    },
+    {
+      "orderId": "d574534b-9560-4261-a1ad-688597b57f7b", "type": "BUY", "symbol": "AMD", "shares": 3.5987, "price": 278.43, "time": "2026-04-21T14:29:35", "notifiedAt": "2026-04-21T18:30:00Z"
+    },
+    {
+      "orderId": "2c0a441b-de39-4c14-bed8-ec14c503c660", "type": "BUY", "symbol": "SLB", "shares": 18.875, "price": 53.09, "time": "2026-04-21T14:30:06", "notifiedAt": "2026-04-21T18:30:00Z"
+    },
+    {
+      "orderId": "6722b523-d58f-4b87-9cd5-a39f0cec0b3f", "type": "BUY", "symbol": "LOW", "shares": 3.9256, "price": 255.25, "time": "2026-04-21T14:30:12", "notifiedAt": "2026-04-21T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "ba8fc97b-ec2c-4055-bb68-87ea4c01311b", "type": "BUY", "symbol": "NKE", "shares": 21.5332, "price": 46.53, "time": "2026-04-21T14:30:18", "notifiedAt": "2026-04-21T19:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "4b6ca4b0-7598-4c77-954f-d156e67f2ca3", "type": "SELL", "symbol": "HAL", "shares": 26.1472, "time": "2026-04-21T15:01:09", "notifiedAt": "2026-04-21T19:30:00Z"
+    },
+    {
+      "orderId": "585f3b6e-25c4-4ed7-b766-38d1d1407ee5", "type": "SELL", "symbol": "LOW", "shares": 3.9256, "time": "2026-04-21T15:01:11", "notifiedAt": "2026-04-21T19:30:00Z"
+    },
+    {
+      "orderId": "22053f95-9519-49d0-9cc3-40d156eb503f", "type": "SELL", "symbol": "SLB", "shares": 18.875, "time": "2026-04-21T15:01:13", "notifiedAt": "2026-04-21T19:30:00Z"
+    },
+    {
+      "orderId": "a212d5b9-e00c-4784-8367-6e81bd498ef8", "type": "BUY", "symbol": "AMD", "shares": 3.5525, "price": 282.05, "time": "2026-04-21T15:01:30", "notifiedAt": "2026-04-21T19:30:00Z"
+    },
+    {
+      "orderId": "7071d28e-f7fc-42bd-bfe5-f535270c8d1f", "type": "BUY", "symbol": "AMZN", "shares": 3.9604, "price": 253.00, "time": "2026-04-21T15:02:12", "notifiedAt": "2026-04-21T19:30:00Z"
+    },
+    {
+      "orderId": "3f2cbacd-c58c-41c7-abf7-47b74e9c40bb", "type": "BUY", "symbol": "USB", "shares": 17.5562, "price": 57.07, "time": "2026-04-21T15:02:21", "notifiedAt": "2026-04-21T19:30:00Z"
+    },
+    {
+      "orderId": "52c519fb-6f5b-4987-b269-0780f2301bba", "type": "BUY", "symbol": "BLK", "shares": 0.9506, "price": 1054.02, "time": "2026-04-21T15:03:04", "notifiedAt": "2026-04-21T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "1589dde1-9b85-4fd6-9d16-81529d40544d", "type": "SELL", "symbol": "AMZN", "shares": 3.9604, "time": "2026-04-21T15:33:51", "notifiedAt": "2026-04-22T13:00:00Z"
+    },
+    {
+      "orderId": "3cf44bcf-a744-4ff1-8580-1b4eb67b3d42", "type": "SELL", "symbol": "BLK", "shares": 0.9506, "time": "2026-04-21T15:33:52", "notifiedAt": "2026-04-22T13:00:00Z"
+    },
+    {
+      "orderId": "b5357240-c12d-4bf4-a27f-b5a5acd3e684", "type": "BUY", "symbol": "HAL", "shares": 26.2881, "price": 38.12, "time": "2026-04-21T15:34:13", "notifiedAt": "2026-04-22T13:00:00Z"
+    },
+    {
+      "orderId": "64f35391-06b6-4744-ad77-9262e4b5a127", "type": "BUY", "symbol": "AMD", "shares": 3.5525, "price": 282.05, "time": "2026-04-21T15:34:24", "notifiedAt": "2026-04-22T13:00:00Z"
+    },
+    {
+      "orderId": "ede9888d-3f12-47e6-9980-5937679776b9", "type": "BUY", "symbol": "SLB", "shares": 18.8822, "price": 53.07, "time": "2026-04-21T15:34:56", "notifiedAt": "2026-04-22T13:00:00Z"
+    },
+    {
+      "orderId": "338b4e63-1677-42b9-90b1-7b0f3b24e84d", "type": "BUY", "symbol": "USB", "shares": 17.5562, "price": 57.07, "time": "2026-04-21T15:35:02", "notifiedAt": "2026-04-22T13:00:00Z"
+    },
+    {
+      "orderId": "f95ed795-e33f-4bfb-9763-e0bbea088062", "type": "BUY", "symbol": "LOW", "shares": 3.9372, "price": 254.50, "time": "2026-04-21T15:35:33", "notifiedAt": "2026-04-22T13:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "4214e1fb-f6a4-4942-be62-75e42871e8e9", "type": "SELL", "symbol": "HAL", "shares": 26.2881, "reason": "GAP PROTECTION", "time": "2026-04-23T09:53:41", "notifiedAt": "2026-04-23T14:00:00Z"
+    },
+    {
+      "orderId": "b98fbe02-efe7-4b02-8564-ab4667fc1afb", "type": "SELL", "symbol": "SLB", "shares": 18.8822, "reason": "GAP PROTECTION", "time": "2026-04-23T09:53:42", "notifiedAt": "2026-04-23T14:00:00Z"
+    },
+    {
+      "orderId": "bca1009f-838c-4758-ab28-2c888576580f", "type": "BUY", "symbol": "AMD", "shares": 3.337, "price": 300.27, "time": "2026-04-23T09:54:04", "notifiedAt": "2026-04-23T14:00:00Z"
+    },
+    {
+      "orderId": "4d9deb39-6f77-43e7-b7db-34e010c8fb41", "type": "BUY", "symbol": "HAL", "shares": 25.4194, "price": 39.42, "time": "2026-04-23T09:54:36", "notifiedAt": "2026-04-23T14:00:00Z"
+    },
+    {
+      "orderId": "42ad4269-cc48-4a90-a171-9a133bd01232", "type": "BUY", "symbol": "AXP", "shares": 2.9985, "price": 334.17, "time": "2026-04-23T09:55:08", "notifiedAt": "2026-04-23T14:00:00Z"
+    },
+    {
+      "orderId": "20fb9af1-b149-4f83-8433-6ae9665d6cb0", "type": "BUY", "symbol": "MSFT", "shares": 2.348, "price": 426.75, "time": "2026-04-23T09:55:14", "notifiedAt": "2026-04-23T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "9e3125ac-926b-49d7-b048-16e39b739901", "type": "SELL", "symbol": "AXP", "shares": 2.9985, "time": "2026-04-23T10:25:34", "notifiedAt": "2026-04-23T14:30:00Z"
+    },
+    {
+      "orderId": "18f00c3e-c828-4785-84f0-17e103f775e7", "type": "SELL", "symbol": "GILD", "shares": 7.5211, "time": "2026-04-23T10:25:35", "notifiedAt": "2026-04-23T14:30:00Z"
+    },
+    {
+      "orderId": "5b7efb46-99f8-4adc-9be1-a17af55fb546", "type": "BUY", "symbol": "AMD", "shares": 3.3239, "price": 301.45, "time": "2026-04-23T10:25:46", "notifiedAt": "2026-04-23T14:30:00Z"
+    },
+    {
+      "orderId": "7796b608-e0e1-46f4-a56b-4aabeb3d768d", "type": "BUY", "symbol": "BAC", "shares": 18.8893, "price": 53.05, "time": "2026-04-23T10:26:16", "notifiedAt": "2026-04-23T14:30:00Z"
+    },
+    {
+      "orderId": "e3d8804c-96ca-4d81-9c69-5fd743211d20", "type": "BUY", "symbol": "HAL", "shares": 25.4453, "price": 39.38, "time": "2026-04-23T10:26:49", "notifiedAt": "2026-04-23T14:30:00Z"
+    },
+    {
+      "orderId": "65aa54c5-d5cc-46a7-aa94-253531f04378", "type": "BUY", "symbol": "OXY", "shares": 17.3913, "price": 57.62, "time": "2026-04-23T10:27:21", "notifiedAt": "2026-04-23T14:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "2046b69b-afbc-4525-a16c-39e0135d54a3", "type": "SELL", "symbol": "OXY", "shares": 17.3913, "time": "2026-04-23T10:57:38", "notifiedAt": "2026-04-23T15:00:00Z"
+    },
+    {
+      "orderId": "dd1445c4-dd90-4679-abbb-43e55f77b345", "type": "BUY", "symbol": "AMD", "shares": 3.3239, "price": 301.45, "time": "2026-04-23T10:57:45", "notifiedAt": "2026-04-23T15:00:00Z"
+    },
+    {
+      "orderId": "996d12c2-00fb-48d3-ae06-648216920536", "type": "BUY", "symbol": "UNH", "shares": 2.8474, "price": 351.90, "time": "2026-04-23T10:58:17", "notifiedAt": "2026-04-23T15:00:00Z"
+    },
+    {
+      "orderId": "9e567450-a6a6-4c2c-8372-4548bab1d505", "type": "BUY", "symbol": "BAC", "shares": 18.8893, "price": 53.05, "time": "2026-04-23T10:58:49", "notifiedAt": "2026-04-23T15:00:00Z"
+    },
+    {
+      "orderId": "61d8d6af-ed3c-40ce-8909-586a15454bc2", "type": "BUY", "symbol": "HAL", "shares": 25.4453, "price": 39.38, "time": "2026-04-23T10:59:21", "notifiedAt": "2026-04-23T15:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "f49045ba-bf0a-4c30-8ef4-0cfc8c218fbb", "type": "BUY", "symbol": "ABBV", "shares": 4.9813, "price": 201.15, "time": "2026-04-23T11:30:47", "notifiedAt": "2026-04-23T16:00:00Z"
+    },
+    {
+      "orderId": "58835de8-1951-40a4-b562-a7fc41b5386d", "type": "BUY", "symbol": "TXN", "shares": 3.864, "price": 259.32, "time": "2026-04-23T11:31:20", "notifiedAt": "2026-04-23T16:00:00Z"
+    },
+    {
+      "orderId": "49c4ac25-181d-493a-8802-c5f6686df001", "type": "BUY", "symbol": "SCHW", "shares": 10.9505, "price": 91.50, "time": "2026-04-23T11:31:52", "notifiedAt": "2026-04-23T16:00:00Z"
+    },
+    {
+      "orderId": "97e4c1ad-c057-472d-99c0-c9150d30c99a", "type": "BUY", "symbol": "HAL", "shares": 25.3807, "price": 39.48, "time": "2026-04-23T11:31:57", "notifiedAt": "2026-04-23T16:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "12372884-5637-4364-8fc9-0f94386393e5", "type": "BUY", "symbol": "META", "shares": 1.5057, "price": 665.46, "time": "2026-04-23T12:03:21", "notifiedAt": "2026-04-23T16:30:00Z"
+    },
+    {
+      "orderId": "b72fc3a6-e865-4a94-abdb-12a29b404978", "type": "BUY", "symbol": "HAL", "shares": 25.6082, "price": 39.13, "time": "2026-04-23T12:03:53", "notifiedAt": "2026-04-23T16:30:00Z"
+    },
+    {
+      "orderId": "9a02b2b8-88a0-47c2-86c9-04e67428c462", "type": "BUY", "symbol": "UNH", "shares": 2.8417, "price": 352.60, "time": "2026-04-23T12:04:26", "notifiedAt": "2026-04-23T16:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "62e878a6-e3e3-4c22-ac86-f0ca83d6c9ea", "type": "BUY", "symbol": "META", "shares": 1.5057, "price": 665.46, "time": "2026-04-23T12:35:50", "notifiedAt": "2026-04-23T17:00:00Z"
+    },
+    {
+      "orderId": "172affa5-f104-49f7-b8e6-659fde92da4c", "type": "BUY", "symbol": "HAL", "shares": 25.6082, "price": 39.13, "time": "2026-04-23T12:36:22", "notifiedAt": "2026-04-23T17:00:00Z"
+    },
+    {
+      "orderId": "8421b1c6-207a-4828-a6e8-599b7459f5a0", "type": "BUY", "symbol": "UNH", "shares": 2.8417, "price": 352.60, "time": "2026-04-23T12:36:53", "notifiedAt": "2026-04-23T17:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "f35b01b8-591a-4158-b5ad-f6a1f9639af8", "type": "SELL", "symbol": "BMY", "shares": 16.8209, "time": "2026-04-23T13:07:55", "notifiedAt": "2026-04-23T17:30:00Z"
+    },
+    {
+      "orderId": "e186ced7-d045-4fb3-9ee3-42b70c886693", "type": "BUY", "symbol": "INTC", "shares": 14.9555, "price": 67.00, "time": "2026-04-23T13:08:17", "notifiedAt": "2026-04-23T17:30:00Z"
+    },
+    {
+      "orderId": "aa933c67-0c9b-4673-b5f7-1ead986a4059", "type": "BUY", "symbol": "HAL", "shares": 25.0063, "price": 40.07, "time": "2026-04-23T13:08:49", "notifiedAt": "2026-04-23T17:30:00Z"
+    },
+    {
+      "orderId": "b38ee1d5-52ad-4e91-afee-2dd67d479129", "type": "BUY", "symbol": "UNH", "shares": 2.8227, "price": 354.98, "time": "2026-04-23T13:08:55", "notifiedAt": "2026-04-23T17:30:00Z"
+    },
+    {
+      "orderId": "9dab42f8-61a0-4363-b998-93668c072010", "type": "BUY", "symbol": "SLB", "shares": 18.1554, "price": 55.19, "time": "2026-04-23T13:09:00", "notifiedAt": "2026-04-23T17:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "bcc8be98-7915-4678-9a68-51b43848be2c", "type": "SELL", "symbol": "NKE", "shares": 21.5332, "reason": "GAP PROTECTION", "time": "2026-04-23T13:40:20", "notifiedAt": "2026-04-23T18:00:00Z"
+    },
+    {
+      "orderId": "d4a91265-2280-437d-bb1b-7bcdda09afa8", "type": "SELL", "symbol": "HAL", "shares": 25.0063, "time": "2026-04-23T13:40:22", "notifiedAt": "2026-04-23T18:00:00Z"
+    },
+    {
+      "orderId": "6ed31e93-94a8-4052-99f6-820b8c1147a3", "type": "SELL", "symbol": "UNH", "shares": 2.8227, "time": "2026-04-23T13:40:27", "notifiedAt": "2026-04-23T18:00:00Z"
+    },
+    {
+      "orderId": "892351f3-8a8e-430a-b1ca-ad15c491716d", "type": "BUY", "symbol": "INTC", "shares": 14.9555, "price": 67.00, "time": "2026-04-23T13:41:08", "notifiedAt": "2026-04-23T18:00:00Z"
+    },
+    {
+      "orderId": "ee34831d-cd01-4c49-917b-788be2c23a2f", "type": "BUY", "symbol": "SLB", "shares": 18.1554, "price": 55.19, "time": "2026-04-23T13:41:36", "notifiedAt": "2026-04-23T18:00:00Z"
+    },
+    {
+      "orderId": "bfc9405e-5b15-4118-bd32-d81fddde1b03", "type": "BUY", "symbol": "MS", "shares": 5.2562, "price": 190.63, "time": "2026-04-23T13:42:06", "notifiedAt": "2026-04-23T18:00:00Z"
+    },
+    {
+      "orderId": "be6b065c-7cb9-4d1e-8f77-bc80e0f93e3a", "type": "BUY", "symbol": "SBUX", "shares": 9.9631, "price": 100.57, "time": "2026-04-23T13:42:14", "notifiedAt": "2026-04-23T18:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "e9d06369-c874-43a8-9672-e2cc2da79a37", "type": "SELL", "symbol": "INTC", "shares": 14.9555, "time": "2026-04-23T14:12:41", "notifiedAt": "2026-04-23T18:30:00Z"
+    },
+    {
+      "orderId": "eb4a7aef-2556-4621-9343-2bac7e6fdf88", "type": "SELL", "symbol": "MS", "shares": 5.2562, "time": "2026-04-23T14:12:41", "notifiedAt": "2026-04-23T18:30:00Z"
+    },
+    {
+      "orderId": "6eaa999d-ed18-4b6f-aef9-e879f89895aa", "type": "SELL", "symbol": "SBUX", "shares": 9.9631, "time": "2026-04-23T14:12:42", "notifiedAt": "2026-04-23T18:30:00Z"
+    },
+    {
+      "orderId": "9e768086-f635-44e6-a1b0-5b44676cee3e", "type": "BUY", "symbol": "HAL", "shares": 25.0721, "price": 39.96, "time": "2026-04-23T14:12:53", "notifiedAt": "2026-04-23T18:30:00Z"
+    },
+    {
+      "orderId": "aae5d8d6-0d34-4f3b-a074-0c96aeb34d4e", "type": "BUY", "symbol": "UNH", "shares": 2.8125, "price": 356.27, "time": "2026-04-23T14:13:24", "notifiedAt": "2026-04-23T18:30:00Z"
+    },
+    {
+      "orderId": "3f59774b-384c-45f3-9ace-4b65ad9894bf", "type": "BUY", "symbol": "SLB", "shares": 18.2216, "price": 54.99, "time": "2026-04-23T14:13:29", "notifiedAt": "2026-04-23T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "3b3f2043-d6f4-4ef9-9551-7dbc55b4f389", "type": "SELL", "symbol": "UNH", "shares": 2.8125, "time": "2026-04-23T14:44:02", "notifiedAt": "2026-04-23T19:00:00Z"
+    },
+    {
+      "orderId": "d8a9f6dc-0b5b-4107-afca-840fbfb71f68", "type": "BUY", "symbol": "INTC", "shares": 14.922, "price": 67.15, "time": "2026-04-23T14:44:19", "notifiedAt": "2026-04-23T19:00:00Z"
+    },
+    {
+      "orderId": "205a3af3-2eab-4628-a114-ad1d88df6b1a", "type": "BUY", "symbol": "NKE", "shares": 22.1435, "price": 45.25, "time": "2026-04-23T14:44:49", "notifiedAt": "2026-04-23T19:00:00Z"
+    },
+    {
+      "orderId": "e9dcbee1-391f-4856-9123-39ced97d37d9", "type": "BUY", "symbol": "HAL", "shares": 25.0721, "price": 39.96, "time": "2026-04-23T14:44:55", "notifiedAt": "2026-04-23T19:00:00Z"
+    },
+    {
+      "orderId": "feac451a-5adf-4235-ba97-d3333f51ef5d", "type": "BUY", "symbol": "SLB", "shares": 18.2216, "price": 54.99, "time": "2026-04-23T14:45:26", "notifiedAt": "2026-04-23T19:00:00Z"
+    },
+    {
+      "orderId": "60e2ce5c-f35b-4bae-b7bf-d13caa3ca34d", "type": "BUY", "symbol": "MS", "shares": 5.2189, "price": 191.99, "time": "2026-04-23T14:45:56", "notifiedAt": "2026-04-23T19:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "ac4ba91a-de56-42ca-ab20-7b731ebf38d0", "type": "BUY", "symbol": "INTC", "shares": 14.7601, "price": 67.89, "time": "2026-04-23T15:16:37", "notifiedAt": "2026-04-23T19:30:00Z"
+    },
+    {
+      "orderId": "2216ed69-5a21-494f-929a-361ff98caded", "type": "BUY", "symbol": "HAL", "shares": 25.1446, "price": 39.85, "time": "2026-04-23T15:16:43", "notifiedAt": "2026-04-23T19:30:00Z"
+    },
+    {
+      "orderId": "b3497693-fc09-48ce-82a9-b45d0286a1dc", "type": "BUY", "symbol": "OXY", "shares": 17.4657, "price": 57.37, "time": "2026-04-23T15:17:14", "notifiedAt": "2026-04-23T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "2509fb87-d327-42b8-aa96-f8f68f33b273", "type": "SELL", "symbol": "INTC", "shares": 14.7601, "time": "2026-04-23T15:47:45", "notifiedAt": "2026-04-24T13:00:00Z"
+    },
+    {
+      "orderId": "41cd40c7-7664-41e7-98b1-3f61bc9c03fc", "type": "BUY", "symbol": "HAL", "shares": 25.1446, "price": 39.85, "time": "2026-04-23T15:47:55", "notifiedAt": "2026-04-24T13:00:00Z"
+    },
+    {
+      "orderId": "c63d7007-cc96-4bc2-afe7-686e00aa000a", "type": "BUY", "symbol": "OXY", "shares": 17.4657, "price": 57.37, "time": "2026-04-23T15:48:01", "notifiedAt": "2026-04-24T13:00:00Z"
+    },
+    {
+      "orderId": "8d1d95cd-2742-4493-acc2-c28f7fd3eb38", "type": "BUY", "symbol": "UNH", "shares": 2.8152, "price": 355.92, "time": "2026-04-23T15:48:31", "notifiedAt": "2026-04-24T13:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "32fc52c0-db52-4b85-b890-fc53fdd77521", "type": "SELL", "symbol": "HAL", "shares": 25.1446, "time": "2026-04-24T09:36:23", "notifiedAt": "2026-04-24T14:00:00Z"
+    },
+    {
+      "orderId": "ab162225-27ef-469c-8b31-fa116733d1e6", "type": "SELL", "symbol": "LOW", "shares": 3.9372, "time": "2026-04-24T09:36:24", "notifiedAt": "2026-04-24T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "4a5c15d1-3062-4b3f-a4e9-72e93c8f43a4", "type": "SELL", "symbol": "MSFT", "shares": 2.348, "time": "2026-04-24T11:08:22", "notifiedAt": "2026-04-24T15:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "31bd77d3-dbdf-40ba-99b8-1e6c5f0c8d74", "type": "BUY", "symbol": "SLB", "shares": 18.8857, "price": 53.06, "time": "2026-04-24T12:10:36", "notifiedAt": "2026-04-24T16:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "6a951549-7c31-4eeb-97b5-c0adbd16aab8", "type": "BUY", "symbol": "SLB", "shares": 18.8857, "price": 53.06, "time": "2026-04-24T12:42:06", "notifiedAt": "2026-04-24T17:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "a2bd369d-7512-4094-83d5-a5ade5674b6f", "type": "SELL", "symbol": "NKE", "shares": 22.1435, "time": "2026-04-24T13:13:21", "notifiedAt": "2026-04-24T17:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "fa140710-ff56-484a-a990-ab307e0404f5", "type": "SELL", "symbol": "SCHW", "shares": 10.9505, "time": "2026-04-24T14:15:17", "notifiedAt": "2026-04-24T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "e64f8797-3ebb-434e-b4fa-988fdebb6c83", "type": "BUY", "symbol": "AXP", "shares": 3.1786, "price": 315.23, "time": "2026-04-27T09:39:40", "notifiedAt": "2026-04-27T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "4d9166de-cf46-4995-963a-790de7277e86", "type": "SELL", "symbol": "UNH", "shares": 2.8152, "time": "2026-04-27T10:10:22", "notifiedAt": "2026-04-27T14:30:00Z"
+    },
+    {
+      "orderId": "3858e291-0b3b-49d6-bf54-0b8db0df28f7", "type": "BUY", "symbol": "JPM", "shares": 3.2509, "price": 308.23, "time": "2026-04-27T10:10:28", "notifiedAt": "2026-04-27T14:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "5ea5e287-ea64-45f5-ac95-096bfad4c8a6", "type": "BUY", "symbol": "JPM", "shares": 3.2509, "price": 308.23, "time": "2026-04-27T10:41:21", "notifiedAt": "2026-04-27T15:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "479f72c7-f367-4d32-a21a-6b01716bc5f6", "type": "BUY", "symbol": "AAPL", "shares": 3.7481, "price": 267.33, "time": "2026-04-27T11:12:58", "notifiedAt": "2026-04-27T15:30:00Z"
+    },
+    {
+      "orderId": "d44ba347-928f-4c42-97d1-4dd9cc00bc8f", "type": "BUY", "symbol": "BAC", "shares": 19.2604, "price": 52.02, "time": "2026-04-27T11:13:05", "notifiedAt": "2026-04-27T15:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "953e90d6-2ef0-4cc9-9437-d1f3988fbb4c", "type": "BUY", "symbol": "BAC", "shares": 19.2604, "price": 52.02, "time": "2026-04-27T11:44:39", "notifiedAt": "2026-04-27T16:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "b0924175-3b10-454b-9c18-bb1f69644bcb", "type": "BUY", "symbol": "ABBV", "shares": 5.0726, "price": 197.53, "time": "2026-04-27T12:16:12", "notifiedAt": "2026-04-27T16:30:00Z"
+    },
+    {
+      "orderId": "923f3784-fe71-4adf-ab76-752fec0b6e5a", "type": "BUY", "symbol": "BAC", "shares": 19.2567, "price": 52.03, "time": "2026-04-27T12:16:43", "notifiedAt": "2026-04-27T16:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "9a3fb24e-b6d6-489b-b885-2a2bf1d2611c", "type": "BUY", "symbol": "ABBV", "shares": 5.0726, "price": 197.53, "time": "2026-04-27T12:47:25", "notifiedAt": "2026-04-27T17:00:00Z"
+    },
+    {
+      "orderId": "2d5d1fbf-c0a6-49e2-b1dd-190a8cffb82b", "type": "BUY", "symbol": "BAC", "shares": 19.2567, "price": 52.03, "time": "2026-04-27T12:47:57", "notifiedAt": "2026-04-27T17:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "54e501ff-b0c5-45d5-bcc8-ddfeae618195", "type": "SELL", "symbol": "MS", "shares": 5.2189, "time": "2026-04-27T13:19:28", "notifiedAt": "2026-04-27T17:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "ade13e5a-cfce-45e8-89cc-710bf1347cfa", "type": "BUY", "symbol": "MCD", "shares": 3.391, "price": 295.49, "time": "2026-04-27T15:22:01", "notifiedAt": "2026-04-27T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "4de89c98-1362-4f10-9668-9f92eecd0ca5", "type": "SELL", "symbol": "AAPL", "shares": 3.7481, "time": "2026-04-28T09:40:57", "notifiedAt": "2026-04-28T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "bd2d2f82-d16e-4297-8350-bb3c4ddbbf4e", "type": "SELL", "symbol": "MCD", "shares": 3.391, "time": "2026-04-28T15:00:11", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "db77feb6-c6e9-4736-91f7-b8d2d4b86eea", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:00:51", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "e3ee9dae-1790-4560-b3da-fb5007c5528a", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:01:02", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "923ad13b-18a6-4086-b28f-967cf9934cb9", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:01:07", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "35694f19-69c6-4c28-8562-4070072aff04", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:01:20", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "adb14f3b-d1b6-437d-a5f0-cc73615b3ba7", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:01:28", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "93847534-2bfd-44b8-8c70-bd1358eb1325", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:01:28", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "d6e627bd-b9d0-4287-8682-4da9229f6a7b", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:02:01", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "bba4d54a-9e6d-49bb-a6eb-3653c91c055c", "type": "BUY", "symbol": "HD", "shares": 3.0284, "price": 330.87, "time": "2026-04-28T15:03:19", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "e1e429d6-223a-4815-a9d3-224eb12f58d4", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:03:27", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "cd2d8b0a-6ba3-4021-9a15-e8223cb2fa31", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:03:37", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "9f563b54-5320-4640-b8fc-557ee1a6c967", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:03:43", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "b56554e9-cd06-4731-b986-d19cb3e4d301", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:04:15", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "3e1bd4c9-c86c-4c11-aaa8-cc9cce83dd46", "type": "BUY", "symbol": "HD", "shares": 3.0284, "price": 330.87, "time": "2026-04-28T15:04:38", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "2c56bc13-454a-463b-91d4-cdf06ff4ba98", "type": "BUY", "symbol": "HD", "shares": 3.0284, "price": 330.87, "time": "2026-04-28T15:04:47", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "1290729e-c5d7-424c-b342-406226743edc", "type": "BUY", "symbol": "HD", "shares": 3.0284, "price": 330.87, "time": "2026-04-28T15:05:06", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "32c7688c-3ec4-4d94-96bb-658c3da8abfd", "type": "BUY", "symbol": "SBUX", "shares": 10.3077, "price": 97.21, "time": "2026-04-28T15:06:30", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "aa223b1d-320a-47d8-b999-752263343d01", "type": "BUY", "symbol": "HD", "shares": 3.0284, "price": 330.87, "time": "2026-04-28T15:06:36", "notifiedAt": "2026-04-28T19:30:00Z"
+    },
+    {
+      "orderId": "efefff83-f935-49c2-bd82-80cfd8b225c0", "type": "BUY", "symbol": "HD", "shares": 3.0284, "price": 330.87, "time": "2026-04-28T15:07:10", "notifiedAt": "2026-04-28T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "14cbd7cc-ac36-4de0-ad3e-c175e3884cfe", "type": "SELL", "symbol": "SBUX", "shares": 123.6924, "reason": "GAP PROTECTION", "time": "2026-04-29T09:56:49", "notifiedAt": "2026-04-29T14:00:00Z"
+    },
+    {
+      "orderId": "19a97aac-4b04-4123-aeed-725bc69ae17e", "type": "BUY", "symbol": "LOW", "shares": 4.1754, "price": 239.98, "time": "2026-04-29T09:57:24", "notifiedAt": "2026-04-29T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "5dc9896b-76e1-4098-a391-95193907f2f3", "type": "BUY", "symbol": "BLK", "shares": 0.9635, "price": 1040.01, "time": "2026-04-29T14:06:02", "notifiedAt": "2026-04-29T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "93fa5054-ccde-45d3-91e1-4392e6356dd8", "type": "BUY", "symbol": "MDT", "shares": 12.5313, "price": 79.96, "time": "2026-04-29T15:07:58", "notifiedAt": "2026-04-29T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "feecc499-8118-4f4c-8e29-b3ce7716d0f6", "type": "BUY", "symbol": "AXP", "shares": 3.2092, "price": 312.22, "time": "2026-04-30T09:32:13", "notifiedAt": "2026-04-30T14:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "392cab08-08a7-44d8-93bc-c5ffff07d635", "type": "BUY", "symbol": "AXP", "shares": 3.2092, "price": 312.22, "time": "2026-04-30T10:03:34", "notifiedAt": "2026-04-30T14:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "7dad721f-c42f-426e-b3b7-ec12273ecce2", "type": "BUY", "symbol": "AXP", "shares": 3.2092, "price": 312.22, "time": "2026-04-30T10:34:54", "notifiedAt": "2026-04-30T15:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "215bc644-dbb2-469f-a08a-e74965d3744a", "type": "BUY", "symbol": "MS", "shares": 5.3821, "price": 186.17, "time": "2026-04-30T11:05:52", "notifiedAt": "2026-04-30T15:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "de28deb7-27ab-49eb-b520-e98e72c3fef3", "type": "BUY", "symbol": "MS", "shares": 5.3821, "price": 186.17, "time": "2026-04-30T11:37:10", "notifiedAt": "2026-04-30T16:00:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "632102ad-e374-44eb-8901-89679131ccb6", "type": "SELL", "symbol": "BLK", "shares": 0.9635, "time": "2026-04-30T13:09:57", "notifiedAt": "2026-04-30T17:30:00Z"
+    },
+    {
+      "orderId": "742fa561-8f36-4c20-839a-5bdc45d2d216", "type": "SELL", "symbol": "HD", "shares": 18.1704, "time": "2026-04-30T13:09:58", "notifiedAt": "2026-04-30T17:30:00Z"
+    },
+    {
+      "orderId": "340d82fe-3fdd-4579-9fd9-a209273a19d6", "type": "SELL", "symbol": "LOW", "shares": 4.1754, "time": "2026-04-30T13:09:58", "notifiedAt": "2026-04-30T17:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "99bb8829-6ca5-43dd-a0f0-1e6e777657db", "type": "BUY", "symbol": "MSFT", "shares": 2.4617, "price": 407.03, "time": "2026-04-30T14:11:38", "notifiedAt": "2026-04-30T18:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "bca41bd3-5e4d-4b2f-b813-ae0bdc6937aa", "type": "SELL", "symbol": "MDT", "shares": 12.5313, "time": "2026-04-30T15:12:21", "notifiedAt": "2026-04-30T19:30:00Z"
+    }
+  ],
+    },
+    {
+      "orderId": "384cc6ec-00be-4e17-995d-7a6c7ef275c6", "type": "SELL", "symbol": "MSFT", "shares": 2.4617, "time": "2026-05-01T12:01:20", "notifiedAt": "2026-05-01T16:30:00Z"
+    }
+  ],
+  "lastChecked": "2026-05-01T16:30:00Z"
+}

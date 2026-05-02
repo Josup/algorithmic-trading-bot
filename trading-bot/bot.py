@@ -9,7 +9,7 @@ Enhancements:
 - Short selling in BEAR regime: fade overbought bounces
 - ATR volatility scoring: prefer stocks with 2-3% daily range
 - Volume confirmation: require above-average volume on entry
-- Time-based exit: close positions stuck > MAX_HOLD_DAYS
+- Time-based exit: DISABLED (37.5% win rate; technical signals only)
 """
 
 import os
@@ -56,7 +56,7 @@ log = logging.getLogger(__name__)
 trade_client = TradingClient(API_KEY, SECRET_KEY, paper=True)
 data_client = StockHistoricalDataClient(API_KEY, SECRET_KEY)
 
-MAX_HOLD_DAYS = 5  # Time-based exit: close positions stuck longer than this
+MAX_HOLD_DAYS = 999  # DISABLED — time exits have 37.5% win rate. Let technicals exit instead.
 
 
 def get_bars(symbol: str, days: int = LOOKBACK_DAYS) -> pd.DataFrame:
@@ -87,6 +87,16 @@ def get_positions() -> dict:
     """Return current open positions as {symbol: position}."""
     positions = trade_client.get_all_positions()
     return {p.symbol: p for p in positions}
+
+
+def get_open_buy_orders() -> set:
+    """Return set of symbols with open/pending buy orders."""
+    try:
+        orders = trade_client.get_orders()
+        return {o.symbol for o in orders if o.order_side == OrderSide.BUY and o.status in ('pending_new', 'accepted', 'new')}
+    except Exception as e:
+        log.error(f"Error fetching open orders: {e}")
+        return set()
 
 
 def get_buying_power() -> float:
@@ -276,21 +286,20 @@ def run_strategy():
             qty = float(pos.qty)
             is_short = is_short_position(pos)
 
-            # Time-based exit: close if held too long
-            entry_time = pos.lastday_price  # fallback
-            try:
-                # Use position metadata if available
-                days_held = (datetime.now() - datetime.fromisoformat(str(pos.created_at).replace("Z", ""))).days
-                if days_held >= MAX_HOLD_DAYS:
-                    reason = f"TIME EXIT ({days_held}d held)"
-                    if is_short:
-                        place_cover(symbol, abs(qty), reason)
-                    else:
-                        place_sell(symbol, qty, reason)
-                    num_positions -= 1
-                    continue
-            except Exception:
-                pass  # created_at parse failed — skip time exit check
+            # Time-based exit: DISABLED (37.5% win rate) — wait for technical signals
+            # Keep this section for future if needed:
+            # try:
+            #     days_held = (datetime.now() - datetime.fromisoformat(str(pos.created_at).replace("Z", ""))).days
+            #     if days_held >= MAX_HOLD_DAYS:
+            #         reason = f"TIME EXIT ({days_held}d held)"
+            #         if is_short:
+            #             place_cover(symbol, abs(qty), reason)
+            #         else:
+            #             place_sell(symbol, qty, reason)
+            #         num_positions -= 1
+            #         continue
+            # except Exception:
+            #     pass
 
             # Strategy exits
             if is_short:
@@ -324,8 +333,10 @@ def run_strategy():
     held_sector_counts = Counter(SECTOR_MAP.get(sym, sym) for sym in positions)
     held_sectors = {s for s, count in held_sector_counts.items() if count >= MAX_PER_SECTOR}
 
+    open_buy_orders = get_open_buy_orders()  # Get symbols with pending buy orders
+
     for symbol in WATCHLIST:
-        if symbol in positions:
+        if symbol in positions or symbol in open_buy_orders:
             continue
         try:
             df = get_bars(symbol)
@@ -406,6 +417,7 @@ def run_strategy():
             log.error(f"Error scanning {symbol}: {e}")
 
     slots = MAX_POSITIONS - num_positions
+    open_buy_orders = get_open_buy_orders()  # Recheck before placing new orders
 
     # Fill slots — longs first, then shorts, enforcing sector uniqueness
     long_opps.sort(reverse=True)
@@ -420,6 +432,8 @@ def run_strategy():
             break
         if sector in taken_sectors:
             continue
+        if symbol in open_buy_orders:  # Skip if order already pending
+            continue
         log.info(f"Entering LONG [{signal}]: {symbol} (score={score}, news={sentiment['verdict']}, size={regime['size_factor']:.0%})")
         place_buy(symbol, price, size_factor=regime["size_factor"])
         taken_sector_counts[sector] += 1
@@ -431,6 +445,8 @@ def run_strategy():
         if entries >= slots:
             break
         if sector in taken_sectors:
+            continue
+        if symbol in open_buy_orders:  # Skip shorts if buy order pending (weird conflict)
             continue
         log.info(f"Entering SHORT: {symbol} (score={score}, regime={regime['regime']})")
         place_short(symbol, price, size_factor=regime["size_factor"])
